@@ -1,90 +1,68 @@
-
-import { useState, useEffect } from "react";
-import type { User } from "@supabase/supabase-js";
-import type { Profile } from "../types/types";
-import { supabase } from "../../../shared/services/supabase";
+import { useEffect, useState } from "react";
+import type { LocalUser, Profile } from "../types/types";
 import { ensureDefaultCategories } from "../../categories/api/categoriesApi";
 
+const USER_KEY = "karban_local_user";
+const PROFILE_KEY = "karban_local_profile";
+
+const defaultUser: LocalUser = {
+  id: "karban-local-user",
+  email: "local@karban.app",
+};
+
+const defaultProfile: Profile = {
+  id: defaultUser.id,
+  first_name: "کاربر",
+  last_name: "کاربان",
+  username: "karban_user",
+  created_at: new Date().toISOString(),
+};
+
 function useAuth() {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<LocalUser | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // دریافت اطلاعات احراز هویت
   useEffect(() => {
-    async function getProfile(userId: string) {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", userId)
-        .single();
+    try {
+      const savedUser = localStorage.getItem(USER_KEY);
+      const savedProfile = localStorage.getItem(PROFILE_KEY);
 
-      if (error) {
-        console.error("Profile error:", error.message);
-        setProfile(null);
-        return;
-      }
+      const currentUser: LocalUser = savedUser
+        ? JSON.parse(savedUser)
+        : defaultUser;
 
-      setProfile(data);
-    }
+      const currentProfile: Profile = savedProfile
+        ? JSON.parse(savedProfile)
+        : defaultProfile;
 
-    async function initializeAuth() {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-
-      const currentUser = session?.user ?? null;
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
 
       setUser(currentUser);
+      setProfile(currentProfile);
 
-      if (currentUser) {
-        await getProfile(currentUser.id);
-      }
-
+      ensureDefaultCategories(currentUser.id).catch(console.error);
+    } catch (error) {
+      console.error("Local authentication error:", error);
+      setUser(defaultUser);
+      setProfile(defaultProfile);
+    } finally {
       setLoading(false);
     }
-
-    initializeAuth();
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      const currentUser = session?.user ?? null;
-
-      setUser(currentUser);
-
-      if (currentUser) {
-        getProfile(currentUser.id);
-      } else {
-        setProfile(null);
-      }
-    });
-
-    return () => {
-      subscription.unsubscribe();
-    };
   }, []);
 
-  // ایجاد دسته‌بندی‌های پیش‌فرض کاربر
-  useEffect(() => {
-    if (!user?.id) return;
+  function updateProfile(newProfile: Profile) {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(newProfile));
+    setProfile(newProfile);
+  }
 
-    const userId = user.id;
-
-    async function initializeCategories() {
-      try {
-        await ensureDefaultCategories(userId);
-      } catch (error) {
-        console.error("Categories initialization error:", error);
-      }
-    }
-
-    initializeCategories();
-  }, [user?.id]);
-
-  return { user, profile, loading ,
-      updateProfile: setProfile,
-   };
+  return {
+    user,
+    profile,
+    loading,
+    updateProfile,
+  };
 }
 
 export { useAuth };

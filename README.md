@@ -1,7 +1,7 @@
 
 # Karban – Task Management App
 
-A modern and responsive task management application built with React, TypeScript, and Supabase.
+A modern and responsive task management application built with React, TypeScript, and Vite.
 
 Karban helps users organize their daily tasks, manage categories and tags, track progress, and stay focused on their goals through a clean and user-friendly interface.
 
@@ -22,16 +22,18 @@ Karban helps users organize their daily tasks, manage categories and tags, track
 
 ## ✨ Features
 
-- User authentication and registration
 - Create, edit, and delete tasks
 - Organize tasks by categories
 - Manage tags for better organization
 - Set task priorities
 - Track task status and progress
 - Dashboard with task statistics
+- Drag and drop task management
+- Edit profile information
 - Responsive design for desktop, tablet, and mobile
 - Persian language and RTL layout
-- Data management with Supabase
+- Local data storage using browser localStorage
+- No registration or login required
 
 ## 🛠️ Tech Stack
 
@@ -40,11 +42,11 @@ Karban helps users organize their daily tasks, manage categories and tags, track
 - Vite
 - Tailwind CSS
 - React Router
-- Supabase
 - Framer Motion
 - dnd-kit
 - Recharts
 - React Icons
+- localStorage
 
 ## 📁 Project Structure
 
@@ -90,16 +92,7 @@ cd karban-task-manager-app
 npm install
 ```
 
-### 4. Configure environment variables
-
-Create a `.env` file in the root directory and add your Supabase credentials:
-
-```env
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-### 5. Run the development server
+### 4. Run the development server
 
 ```bash
 npm run dev
@@ -122,6 +115,15 @@ To deploy the latest version:
 ```bash
 npm run deploy
 ```
+
+## 💾 Data Storage
+
+Karban uses browser localStorage to save tasks, categories, tags, and profile information.
+
+- No backend or database is required.
+- Data is stored locally in the current browser.
+- Data does not sync across different devices or browsers.
+- Clearing browser site data may permanently remove saved information.
 
 ## 👩‍💻 Author
 

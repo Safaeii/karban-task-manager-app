@@ -3,10 +3,10 @@ import { useState, type FormEvent } from "react";
 import { FiUser, FiMail, FiSave } from "react-icons/fi";
 
 import { useAuthContext } from "../../auth/hooks/useAuthContext";
-import { supabase } from "../../../shared/services/supabase";
 import type { Profile } from "../../auth/types/types";
+
 function ProfileSettings() {
-const { user, profile, updateProfile } = useAuthContext();
+  const { user, profile, updateProfile } = useAuthContext();
 
   const [firstName, setFirstName] = useState(
     profile?.first_name ?? ""
@@ -24,7 +24,7 @@ const { user, profile, updateProfile } = useAuthContext();
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!user?.id) {
@@ -37,47 +37,20 @@ const { user, profile, updateProfile } = useAuthContext();
     setErrorMessage("");
 
     try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .update({
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          username: username.trim(),
-        })
-        .eq("id", user.id)
-        .select();
+      const updatedProfile: Profile = {
+        id: user.id,
+        first_name: firstName.trim(),
+        last_name: lastName.trim(),
+        username: username.trim(),
+        created_at: profile?.created_at ?? new Date().toISOString(),
+      };
 
-      if (error) {
-        console.error("Profile update error:", {
-          message: error.message,
-          details: error.details,
-          hint: error.hint,
-          code: error.code,
-        });
-
-        throw error;
-      }
-
-      if (!data || data.length === 0) {
-        console.error("Profile update returned no rows:", {
-          userId: user.id,
-          profileId: profile?.id,
-        });
-
-        setErrorMessage(
-          "پروفایل پیدا نشد یا اجازه ویرایش آن را ندارید."
-        );
-        return;
-      }
-      updateProfile(data[0] as Profile);
+      updateProfile(updatedProfile);
 
       setMessage("اطلاعات پروفایل با موفقیت ذخیره شد.");
     } catch (error) {
       console.error("Profile update error:", error);
-
-      setErrorMessage(
-        "ذخیره اطلاعات با مشکل مواجه شد. Console را بررسی کنید."
-      );
+      setErrorMessage("ذخیره اطلاعات با مشکل مواجه شد.");
     } finally {
       setSaving(false);
     }
@@ -179,7 +152,7 @@ const { user, profile, updateProfile } = useAuthContext();
           </div>
 
           <p className="mt-2 text-xs text-[#8493A5]">
-            ایمیل حساب در این بخش قابل تغییر نیست.
+            حساب محلی است و ایمیل واقعی ثبت نشده است.
           </p>
         </div>
 
@@ -204,7 +177,6 @@ const { user, profile, updateProfile } = useAuthContext();
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7DA9D8] px-5 py-3 font-medium text-white transition hover:bg-[#6897C9] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           <FiSave size={18} />
-
           {saving ? "در حال ذخیره..." : "ذخیره تغییرات"}
         </button>
       </form>

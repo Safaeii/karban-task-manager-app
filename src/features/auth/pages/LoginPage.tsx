@@ -1,63 +1,22 @@
 
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  FiMail,
-  FiLock,
-  FiArrowLeft,
-  FiLogIn,
-} from "react-icons/fi";
-
-import { signIn } from "../api/authApi";
+import { FiArrowLeft, FiLogIn } from "react-icons/fi";
 
 function LoginPage() {
   const navigate = useNavigate();
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    setLoading(true);
-    setErrorMessage("");
-
-    try {
-      const { data, error } = await signIn(email, password);
-
-      if (error) {
-        setErrorMessage(error.message);
-        return;
-      }
-
-      if (data.user) {
-        navigate("/dashboard");
-      }
-    } catch {
-      setErrorMessage("خطایی هنگام ورود رخ داد.");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   return (
     <main
       dir="rtl"
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F3F7FC] px-4 py-12"
     >
-      {/* Background Gradient */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#EAF3FC] via-[#F8FAFD] to-[#DCEBFA]" />
 
-      {/* Background Lights */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#7DA9D8]/25 blur-[100px]" />
 
       <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[#A9C9EA]/35 blur-[100px]" />
 
-      {/* Login Card */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -65,10 +24,8 @@ function LoginPage() {
         className="relative z-10 w-full max-w-md"
       >
         <div className="rounded-[28px] border border-white/80 bg-white/80 p-6 shadow-[0_20px_70px_rgba(73,115,165,0.12)] backdrop-blur-xl sm:p-9">
-
-          {/* Logo */}
           <div className="mb-7 flex flex-col items-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A9C9EA] to-[#6F9FCF] text-2xl text-white shadow-lg shadow-blue-200/60">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A9C9EA] to-[#6F9FCF] text-white shadow-lg shadow-blue-200/60">
               <FiLogIn size={28} />
             </div>
 
@@ -77,110 +34,24 @@ function LoginPage() {
             </h1>
 
             <p className="mt-3 text-center text-sm leading-7 text-[#8493A5]">
-              خوش برگشتی!
+              خوش اومدی!
               <br />
-              برای ادامه مسیرت وارد حساب کاربری شو.
+              برای مدیریت وظایفت وارد داشبورد شو.
+              <br />
+              نیازی به ایمیل یا رمز عبور نیست.
             </p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-5">
-
-            {/* Email */}
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-semibold text-[#52657B]"
-              >
-                ایمیل
-              </label>
-
-              <div className="relative">
-                <FiMail
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#91AAC5]"
-                  size={19}
-                />
-
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="example@email.com"
-                  required
-                  className="w-full rounded-xl border border-[#E1EAF4] bg-[#F8FAFD] py-3.5 pr-12 pl-4 text-sm text-[#26364A] outline-none transition placeholder:text-[#A6B3C2] focus:border-[#7DA9D8] focus:bg-white focus:ring-4 focus:ring-[#7DA9D8]/15"
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-semibold text-[#52657B]"
-              >
-                رمز عبور
-              </label>
-
-              <div className="relative">
-                <FiLock
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#91AAC5]"
-                  size={19}
-                />
-
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="رمز عبور خود را وارد کنید"
-                  required
-                  className="w-full rounded-xl border border-[#E1EAF4] bg-[#F8FAFD] py-3.5 pr-12 pl-4 text-sm text-[#26364A] outline-none transition placeholder:text-[#A6B3C2] focus:border-[#7DA9D8] focus:bg-white focus:ring-4 focus:ring-[#7DA9D8]/15"
-                />
-              </div>
-            </div>
-
-            {/* Error */}
-            {errorMessage && (
-              <motion.p
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-600"
-              >
-                {errorMessage}
-              </motion.p>
-            )}
-
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#6F9FCF] to-[#7DA9D8] py-3.5 font-bold text-white shadow-lg shadow-blue-200/50 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-200/70 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "در حال ورود..." : "ورود به حساب"}
-
-              {!loading && (
-                <FiArrowLeft className="transition-transform group-hover:-translate-x-1" />
-              )}
-            </button>
-          </form>
-
-          {/* Register Link */}
-          <div className="mt-7 border-t border-[#EDF2F8] pt-6 text-center">
-            <p className="text-sm text-[#8493A5]">
-              هنوز حساب کاربری نداری؟
-
-              <Link
-                to="/register"
-                className="mr-2 font-bold text-[#6F9FCF] transition hover:text-[#426F9F]"
-              >
-                ثبت‌نام رایگان
-              </Link>
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard")}
+            className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#6F9FCF] to-[#7DA9D8] py-3.5 font-bold text-white shadow-lg shadow-blue-200/50 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-200/70"
+          >
+            ورود به داشبورد
+            <FiArrowLeft className="transition-transform group-hover:-translate-x-1" />
+          </button>
         </div>
 
-        {/* Footer */}
         <p className="mt-6 text-center text-xs text-[#91A3B8]">
           کاربان؛ همراه تو در مسیر رسیدن به اهدافت 💙
         </p>

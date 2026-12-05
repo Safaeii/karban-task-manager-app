@@ -1,18 +1,9 @@
 
-import { supabase } from "../../../shared/services/supabase";
 import type { Category } from "../types/category";
 
-// ساختار اطلاعات دریافتی از دیتابیس
-interface CategoryRow {
-  id: string;
-  user_id: string;
-  name: string;
-  color: string;
-  icon: string;
-  created_at: string;
-}
+const STORAGE_KEY = "karban_categories";
 
-// دسته‌بندی‌های پیش‌فرض کاربان
+// دسته‌بندی‌های پیش‌فرض
 const defaultCategories = [
   {
     name: "کار و شغل",
@@ -41,34 +32,37 @@ const defaultCategories = [
   },
 ];
 
-// تبدیل اطلاعات دیتابیس به Category
-function mapCategory(data: CategoryRow): Category {
-  return {
-    id: data.id,
-    userId: data.user_id,
-    name: data.name,
-    color: data.color,
-    icon: data.icon,
-    createdAt: data.created_at,
-  };
+function getStoredCategories(): Category[] {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
 }
 
-// دریافت دسته‌بندی‌های کاربر
+function saveCategories(categories: Category[]) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+}
+
+function createId() {
+  return crypto.randomUUID();
+}
+
+// دریافت دسته‌بندی‌ها
 export async function getCategories(
   userId: string
 ): Promise<Category[]> {
-  const { data, error } = await supabase
-    .from("categories")
-    .select("*")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-
-  return data.map(mapCategory);
+  return getStoredCategories()
+    .filter((category) => category.userId === userId)
+    .sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() -
+        new Date(b.createdAt).getTime()
+    );
 }
 
-// ایجاد دسته‌بندی جدید
+// ایجاد دسته‌بندی
 export async function createCategory(
   userId: string,
   category: {
@@ -77,20 +71,17 @@ export async function createCategory(
     icon: string;
   }
 ): Promise<Category> {
-  const { data, error } = await supabase
-    .from("categories")
-    .insert({
-      user_id: userId,
-      name: category.name,
-      color: category.color,
-      icon: category.icon,
-    })
-    .select()
-    .single();
+  const newCategory: Category = {
+    id: createId(),
+    userId,
+    ...category,
+    createdAt: new Date().toISOString(),
+  };
 
-  if (error) throw error;
+  const categories = getStoredCategories();
+  saveCategories([...categories, newCategory]);
 
-  return mapCategory(data);
+  return newCategory;
 }
 
 // ویرایش دسته‌بندی
@@ -103,21 +94,24 @@ export async function updateCategory(
     icon: string;
   }
 ): Promise<Category> {
-  const { data, error } = await supabase
-    .from("categories")
-    .update({
-      name: category.name,
-      color: category.color,
-      icon: category.icon,
-    })
-    .eq("id", categoryId)
-    .eq("user_id", userId)
-    .select()
-    .single();
+  const categories = getStoredCategories();
 
-  if (error) throw error;
+  const index = categories.findIndex(
+    (item) => item.id === categoryId && item.userId === userId
+  );
 
-  return mapCategory(data);
+  if (index === -1) {
+    throw new Error("دسته‌بندی پیدا نشد.");
+  }
+
+  categories[index] = {
+    ...categories[index],
+    ...category,
+  };
+
+  saveCategories(categories);
+
+  return categories[index];
 }
 
 // حذف دسته‌بندی
@@ -125,46 +119,38 @@ export async function deleteCategory(
   categoryId: string,
   userId: string
 ): Promise<void> {
-  const { error } = await supabase
-    .from("categories")
-    .delete()
-    .eq("id", categoryId)
-    .eq("user_id", userId);
+  const categories = getStoredCategories();
 
-  if (error) throw error;
+  saveCategories(
+    categories.filter(
+      (category) =>
+        !(category.id === categoryId && category.userId === userId)
+    )
+  );
 }
 
 // ایجاد دسته‌بندی‌های پیش‌فرض بدون تکرار
 export async function ensureDefaultCategories(
   userId: string
 ): Promise<void> {
-  const { data, error } = await supabase
-    .from("categories")
-    .select("name")
-    .eq("user_id", userId);
-
-  if (error) throw error;
+  const categories = getStoredCategories();
 
   const existingNames = new Set(
-    data.map((category) => category.name)
+    categories
+      .filter((category) => category.userId === userId)
+      .map((category) => category.name)
   );
 
-  const missingCategories = defaultCategories.filter(
-    (category) => !existingNames.has(category.name)
-  );
+  const missingCategories = defaultCategories
+    .filter((category) => !existingNames.has(category.name))
+    .map((category) => ({
+      id: createId(),
+      userId,
+      ...category,
+      createdAt: new Date().toISOString(),
+    }));
 
   if (missingCategories.length === 0) return;
 
-  const { error: insertError } = await supabase
-    .from("categories")
-    .insert(
-      missingCategories.map((category) => ({
-        user_id: userId,
-        name: category.name,
-        color: category.color,
-        icon: category.icon,
-      }))
-    );
-
-  if (insertError) throw insertError;
+  saveCategories([...categories, ...missingCategories]);
 }
