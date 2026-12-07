@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   FiMenu,
   FiX,
@@ -31,6 +31,24 @@ const featureItems = [
 ];
 
 function Header({ onMenuClick }: HeaderProps) {
+  const location = useLocation();
+
+  const isDashboard = [
+    "/dashboard",
+    "/tasks",
+    "/calendar",
+    "/goals",
+    "/reminders",
+    "/reports",
+    "/categories",
+    "/tags",
+    "/settings",
+  ].some(
+    (path) =>
+      location.pathname === path ||
+      location.pathname.startsWith(`${path}/`)
+  );
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -41,15 +59,16 @@ function Header({ onMenuClick }: HeaderProps) {
     <header className="relative z-50 border-b border-white/10 bg-[#203B50] text-white shadow-lg shadow-[#203B50]/10">
       <div className="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-        {/* Right side: Logo */}
         <div className="flex shrink-0 items-center gap-3">
-          <button
-            onClick={onMenuClick}
-            className="rounded-xl p-2 text-white transition hover:bg-white/10 md:hidden"
-            aria-label="باز کردن سایدبار"
-          >
-            <FiMenu size={22} />
-          </button>
+          {isDashboard && (
+            <button
+              onClick={onMenuClick}
+              className="rounded-xl p-2 text-white transition hover:bg-white/10 md:hidden"
+              aria-label="باز کردن سایدبار"
+            >
+              <FiMenu size={22} />
+            </button>
+          )}
 
           <Link to="/dashboard" className="flex items-center gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#49A6A0] text-xl font-black text-white">
@@ -64,7 +83,6 @@ function Header({ onMenuClick }: HeaderProps) {
           </Link>
         </div>
 
-        {/* Desktop navigation */}
         <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           <Link
             to="/"
@@ -73,7 +91,6 @@ function Header({ onMenuClick }: HeaderProps) {
             صفحه اصلی
           </Link>
 
-          {/* Features dropdown */}
           <div className="relative">
             <button
               onClick={() => setIsFeaturesOpen((prev) => !prev)}
@@ -141,7 +158,6 @@ function Header({ onMenuClick }: HeaderProps) {
           </div>
         </nav>
 
-        {/* Left side: User tools */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             disabled
@@ -194,7 +210,6 @@ function Header({ onMenuClick }: HeaderProps) {
             )}
           </div>
 
-          {/* Mobile menu button */}
           <button
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             className="rounded-xl p-2 text-white transition hover:bg-white/10 lg:hidden"
@@ -205,7 +220,6 @@ function Header({ onMenuClick }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile navigation */}
       {isMobileMenuOpen && (
         <div className="border-t border-white/10 bg-[#203B50] px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1">
