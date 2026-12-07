@@ -1,46 +1,164 @@
 
+import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiArrowLeft, FiLogIn, FiCheckCircle } from "react-icons/fi";
+
+import Particles from "@tsparticles/react";
+import type { ISourceOptions } from "@tsparticles/engine";
+
+import {
+  FiArrowLeft,
+  FiLogIn,
+  FiCheckCircle,
+  FiCheckSquare,
+  FiTarget,
+  FiCalendar,
+} from "react-icons/fi";
+
+const benefits = [
+  {
+    icon: FiCheckSquare,
+    text: "مدیریت و سازمان‌دهی وظایف",
+  },
+  {
+    icon: FiTarget,
+    text: "پیگیری پیشرفت و اهداف",
+  },
+  {
+    icon: FiCalendar,
+    text: "برنامه‌ریزی بهتر برای روزهای شلوغ",
+  },
+];
 
 function LoginPage() {
   const navigate = useNavigate();
 
+  const particlesOptions = useMemo<ISourceOptions>(
+    () => ({
+      fullScreen: {
+        enable: false,
+      },
+      fpsLimit: 60,
+      detectRetina: true,
+
+      interactivity: {
+        events: {
+          onHover: {
+            enable: true,
+            mode: "grab",
+          },
+          resize: {
+            enable: true,
+          },
+        },
+        modes: {
+          grab: {
+            distance: 200,
+            links: {
+              opacity: 1,
+            },
+          },
+        },
+      },
+
+      particles: {
+        number: {
+          value: 200,
+          density: {
+            enable: true,
+          },
+        },
+        color: {
+          value: ["#FFFFFF", "#8AFFF0", "#49D6C8", "#B8F7F1"],
+        },
+        shape: {
+          type: "circle",
+        },
+        opacity: {
+          value: {
+            min: 0.7,
+            max: 1,
+          },
+          animation: {
+            enable: true,
+            speed: 0.8,
+            minimumValue: 0.45,
+            sync: false,
+          },
+        },
+        size: {
+          value: {
+            min: 1,
+            max: 2.8,
+          },
+        },
+        links: {
+          enable: true,
+          distance: 125,
+          color: "#70E8DC",
+          opacity: 0.65,
+          width: 1,
+        },
+        move: {
+          enable: true,
+          speed: 0.8,
+          direction: "none",
+          random: true,
+          straight: false,
+          outModes: {
+            default: "out",
+          },
+        },
+      },
+    }),
+    []
+  );
+
   return (
     <main
       dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F1F6F7] px-4 py-12"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#102D3B] px-4 py-12"
     >
       {/* Background */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white via-[#F1F6F7] to-[#DCEBED]" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#102D3B] via-[#123544] to-[#0C2633]" />
 
-      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#49A6A0]/15 blur-[100px]" />
+      {/* Particles */}
+      <div className="pointer-events-auto absolute inset-0 z-[1]">
+        <Particles
+          id="login-particles"
+          options={particlesOptions}
+          className="h-full w-full"
+        />
+      </div>
 
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[#315D70]/15 blur-[100px]" />
-
+      {/* Login Card */}
       <motion.div
-        initial={{ opacity: 0, y: 25 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative z-10 w-full max-w-[430px]"
+        transition={{ duration: 0.7 }}
+        className="relative z-10 w-full max-w-[440px]"
       >
-        <div className="rounded-[28px] border border-[#E1EAED] bg-white p-7 shadow-[0_25px_80px_rgba(32,59,80,0.10)] sm:p-10">
-
+        <div className="rounded-[30px] border border-white/10 bg-[#183B4B]/75 p-7 shadow-[0_25px_80px_rgba(0,0,0,0.2)] backdrop-blur-[3px] sm:p-10">
           {/* Logo */}
-          <div className="mb-8 flex flex-col items-center">
-            <div className="mb-5 flex h-[72px] w-[72px] items-center justify-center rounded-[22px] bg-gradient-to-br from-[#49A6A0] to-[#315D70] text-white shadow-lg shadow-[#49A6A0]/20">
-              <FiLogIn size={30} />
-            </div>
+          <div className="mb-9 flex flex-col items-center">
+            <motion.div
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-[#49D6C8]/20 bg-[#49D6C8]/10 text-[#49D6C8]"
+            >
+              <FiLogIn size={32} />
+            </motion.div>
 
-            <span className="mb-3 rounded-full bg-[#E8F4F3] px-4 py-1.5 text-xs font-bold text-[#315D70]">
+            <span className="mb-4 rounded-full border border-[#49D6C8]/20 bg-[#49D6C8]/10 px-4 py-2 text-xs font-bold text-[#70E8DC]">
               به فضای کاری خودت خوش اومدی
             </span>
 
-            <h1 className="text-2xl font-black text-[#203B50] sm:text-3xl">
+            <h1 className="text-2xl font-black text-white sm:text-3xl">
               ورود به کاربان
             </h1>
 
-            <p className="mt-4 text-center text-sm leading-8 text-[#8296A1]">
+            <p className="mt-4 text-center text-sm leading-8 text-[#A9C0CA]">
               برای مدیریت وظایف و پیگیری اهدافت،
               <br className="hidden sm:block" />
               وارد فضای کاری خودت شو.
@@ -48,44 +166,59 @@ function LoginPage() {
           </div>
 
           {/* Benefits */}
-          <div className="mb-7 space-y-3 rounded-2xl bg-[#F5F9FA] p-4">
-            <div className="flex items-center gap-3 text-sm text-[#315D70]">
-              <FiCheckCircle className="shrink-0 text-[#49A6A0]" size={18} />
-              مدیریت و سازمان‌دهی وظایف
-            </div>
+          <div className="mb-8 space-y-4 rounded-2xl border border-white/[0.07] bg-[#102D3B]/60 p-5">
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon;
 
-            <div className="flex items-center gap-3 text-sm text-[#315D70]">
-              <FiCheckCircle className="shrink-0 text-[#49A6A0]" size={18} />
-              پیگیری پیشرفت و اهداف
-            </div>
+              return (
+                <motion.div
+                  key={benefit.text}
+                  initial={{ opacity: 0, x: 15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.3 + index * 0.1,
+                  }}
+                  className="flex items-center gap-3 text-sm text-[#D2E2E8]"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-[#49D6C8]">
+                    <Icon size={18} />
+                  </div>
 
-            <div className="flex items-center gap-3 text-sm text-[#315D70]">
-              <FiCheckCircle className="shrink-0 text-[#49A6A0]" size={18} />
-              برنامه‌ریزی بهتر برای روزهای شلوغ
-            </div>
+                  {benefit.text}
+
+                  <FiCheckCircle
+                    className="mr-auto shrink-0 text-[#49D6C8]"
+                    size={17}
+                  />
+                </motion.div>
+              );
+            })}
           </div>
 
           {/* Login Button */}
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#49A6A0] py-4 font-bold text-white shadow-lg shadow-[#49A6A0]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#3D918C] hover:shadow-xl hover:shadow-[#49A6A0]/30 active:translate-y-0"
+            className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#49D6C8] py-4 font-bold text-[#102D3B] transition-all duration-300 hover:-translate-y-1 hover:bg-[#70E8DC] active:translate-y-0"
           >
             ورود به داشبورد
+
             <FiArrowLeft
               size={19}
               className="transition-transform duration-300 group-hover:-translate-x-1"
             />
           </button>
 
-          <p className="mt-5 text-center text-xs text-[#8296A1]">
+          <p className="mt-6 text-center text-xs text-[#829EAA]">
             بدون نیاز به وارد کردن ایمیل یا رمز عبور
           </p>
         </div>
 
-        <p className="mt-7 text-center text-sm font-medium text-[#8296A1]">
+        {/* Footer */}
+        <p className="mt-7 text-center text-sm font-medium text-[#91AEBB]">
           کاربان؛ همراه تو در مسیر رسیدن به اهدافت
-          <span className="mr-1 text-[#49A6A0]">♥</span>
+          <span className="mr-1 text-[#49D6C8]">♥</span>
         </p>
       </motion.div>
     </main>

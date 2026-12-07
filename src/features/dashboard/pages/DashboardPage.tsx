@@ -14,9 +14,7 @@ import {
   deleteTask,
 } from "../../api/tasksApi";
 
-import {
-  getCategories,
-} from "../../categories/api/categoriesApi";
+import { getCategories } from "../../categories/api/categoriesApi";
 
 import type { Category } from "../../categories/types/category";
 
@@ -48,7 +46,6 @@ function DashboardPage() {
 
   const formRef = useRef<HTMLDivElement>(null);
 
-  // دریافت وظایف و دسته‌بندی‌ها
   useEffect(() => {
     if (!user) return;
 
@@ -99,7 +96,6 @@ function DashboardPage() {
     };
   }, [user]);
 
-  // ایجاد وظیفه
   async function handleCreateTask(task: TaskFormData) {
     if (!user) return;
 
@@ -115,7 +111,6 @@ function DashboardPage() {
     }
   }
 
-  // ذخیره ویرایش وظیفه
   async function handleSaveTask(task: TaskFormData) {
     if (!user || !editingTask) return;
 
@@ -141,7 +136,6 @@ function DashboardPage() {
     }
   }
 
-  // تغییر وضعیت وظیفه
   async function handleTaskStatusChange(
     taskId: string,
     status: TaskStatus
@@ -164,7 +158,6 @@ function DashboardPage() {
     }
   }
 
-  // حذف وظیفه
   async function handleDeleteTask(taskId: string) {
     if (!user) return;
 
@@ -192,7 +185,6 @@ function DashboardPage() {
     }
   }
 
-  // انتخاب وظیفه برای ویرایش و اسکرول به فرم
   function handleEditTask(task: Task) {
     setEditingTask(task);
 
@@ -204,52 +196,77 @@ function DashboardPage() {
     });
   }
 
-  return (
-    <main dir="rtl" className="space-y-6">
-      {/* عنوان داشبورد */}
-      <div>
-        <h1 className="text-2xl font-bold text-[#26364A]">
-          داشبورد مدیریت وظایف
-        </h1>
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter(
+    (task) => task.status === "done"
+  ).length;
+  const inProgressTasks = tasks.filter(
+    (task) => task.status === "in-progress"
+  ).length;
 
-        <p className="mt-2 text-sm text-[#8493A5]">
-          وظایف خودت رو مدیریت و پیگیری کن.
-        </p>
+  return (
+    <main
+      dir="rtl"
+      className="relative min-h-full space-y-6 text-white"
+    >
+      {/* Header */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-5 backdrop-blur-[3px] sm:px-7 sm:py-6">
+        <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]" />
+
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#70E8DC]" />
+              <span className="text-xs font-semibold text-[#70E8DC]">
+                فضای مدیریت کارها
+              </span>
+            </div>
+
+            <h1 className="text-xl font-black text-white sm:text-2xl">
+              داشبورد مدیریت وظایف
+            </h1>
+
+            <p className="mt-2 text-xs leading-6 text-[#A9C0CA] sm:text-sm">
+              وظایف خودت رو مدیریت کن و قدم‌به‌قدم پیشرفتت رو ببین.
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* نمایش خطا */}
+      {/* Error */}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-xl border border-red-400/20 bg-red-400/[0.08] p-4 text-sm text-red-300">
           {error}
         </div>
       )}
 
-      {/* آمار وظایف */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Stats */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <StatsCard
           title="کل وظایف"
-          value={tasks.length}
-          color="#7DA9D8"
+          value={totalTasks}
+          color="#49D6C8"
         />
 
         <StatsCard
           title="وظایف انجام‌شده"
-          value={tasks.filter((task) => task.status === "done").length}
-          color="#687653"
+          value={completedTasks}
+          color="#70E8DC"
         />
 
         <StatsCard
           title="وظایف در حال انجام"
-          value={
-            tasks.filter((task) => task.status === "in-progress").length
-          }
-          color="#E5A45B"
+          value={inProgressTasks}
+          color="#8ABBD0"
         />
       </div>
 
-      {/* فرم ایجاد و ویرایش */}
+      {/* Create / Edit Task */}
       {!loadingTasks && user && (
-        <div ref={formRef} className="scroll-mt-8">
+        <div
+          ref={formRef}
+          className="scroll-mt-8 rounded-2xl"
+        >
           <CreateTaskForm
             key={editingTask?.id ?? "new-task"}
             categories={categories}
@@ -260,19 +277,25 @@ function DashboardPage() {
         </div>
       )}
 
-      {/* برد وظایف */}
-      {loadingTasks ? (
-        <div className="py-10 text-center text-[#8493A5]">
-          در حال دریافت وظایف...
-        </div>
-      ) : (
-        <KanbanBoard
-          tasks={tasks}
-          onStatusChange={handleTaskStatusChange}
-          onDelete={handleDeleteTask}
-          onEdit={handleEditTask}
-        />
-      )}
+      {/* Kanban Board */}
+      <div className="relative">
+        {loadingTasks ? (
+          <div className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025]">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#49D6C8]" />
+
+            <p className="text-sm text-[#A9C0CA]">
+              در حال دریافت وظایف...
+            </p>
+          </div>
+        ) : (
+          <KanbanBoard
+            tasks={tasks}
+            onStatusChange={handleTaskStatusChange}
+            onDelete={handleDeleteTask}
+            onEdit={handleEditTask}
+          />
+        )}
+      </div>
     </main>
   );
 }

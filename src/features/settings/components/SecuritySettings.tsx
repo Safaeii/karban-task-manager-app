@@ -1,57 +1,85 @@
 
-import {  FiInfo, FiShield } from "react-icons/fi";
+import { FiInfo, FiShield, FiLock, FiCheckCircle } from "react-icons/fi";
 
 function SecuritySettings() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-lg font-bold text-[#26364A]">
-          امنیت و حریم خصوصی
-        </h2>
+    <div className="space-y-6" dir="rtl">
 
-        <p className="mt-2 text-sm text-[#8493A5]">
+      {/* عنوان */}
+      <div>
+        <div className="flex items-center gap-2">
+          <FiShield size={20} className="text-[#49D6C8]" />
+
+          <h2 className="text-lg font-bold text-white">
+            امنیت و حریم خصوصی
+          </h2>
+        </div>
+
+        <p className="mt-2 text-sm text-[#91AEBB]">
           اطلاعات مربوط به نحوه ذخیره‌سازی داده‌های شما.
         </p>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl bg-[#F8FAFC] p-4">
-        <FiShield className="mt-1 text-[#7DA9D8]" size={22} />
+      {/* ذخیره‌سازی اطلاعات */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#49D6C8]/15 bg-[#49D6C8]/[0.045] p-5">
+        <div className="absolute left-0 top-0 h-full w-1 bg-[#49D6C8]/60" />
 
-        <div>
-          <p className="font-medium text-[#26364A]">
-            ذخیره‌سازی محلی اطلاعات
-          </p>
+        <div className="flex items-start gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#49D6C8]/20 bg-[#49D6C8]/10 text-[#49D6C8]">
+            <FiLock size={22} />
+          </div>
 
-          <p className="mt-1 text-sm leading-7 text-[#8493A5]">
-            اطلاعات وظایف، دسته‌بندی‌ها، برچسب‌ها و پروفایل شما
-            در حافظه مرورگر دستگاه ذخیره می‌شوند.
-          </p>
+          <div className="min-w-0">
+            <p className="font-semibold text-white">
+              ذخیره‌سازی محلی اطلاعات
+            </p>
+
+            <p className="mt-2 text-sm leading-7 text-[#A9C0CA]">
+              اطلاعات وظایف، دسته‌بندی‌ها، برچسب‌ها و پروفایل شما
+              در حافظه مرورگر دستگاه ذخیره می‌شوند.
+            </p>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] px-3 py-1.5 text-xs font-medium text-[#70D5CB]">
+              <FiCheckCircle size={14} />
+              ذخیره‌سازی محلی فعال است
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-[#E8EEF5] p-4">
-        <FiInfo className="mt-1 shrink-0 text-[#7DA9D8]" size={20} />
+      {/* نکات مهم */}
+      <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#8ABBD0]/10 text-[#8ABBD0]">
+            <FiInfo size={21} />
+          </div>
 
-        <div>
-          <p className="font-medium text-[#26364A]">
+          <p className="font-semibold text-white">
             نکات مهم
           </p>
-
-          <ul className="mt-2 space-y-2 text-sm leading-7 text-[#8493A5]">
-            <li>
-              اطلاعات فقط در همین مرورگر و دستگاه در دسترس هستند.
-            </li>
-            <li>
-              با پاک کردن داده‌های مرورگر ممکن است اطلاعات برنامه حذف شوند.
-            </li>
-            <li>
-              در نسخه فعلی نیازی به ساخت حساب یا رمز عبور ندارید.
-            </li>
-            <li>
-              اطلاعات بین دستگاه‌های مختلف همگام‌سازی نمی‌شوند.
-            </li>
-          </ul>
         </div>
+
+        <ul className="mt-5 space-y-4">
+          <li className="flex items-start gap-3 text-sm leading-7 text-[#A9C0CA]">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#49D6C8]" />
+            اطلاعات فقط در همین مرورگر و دستگاه در دسترس هستند.
+          </li>
+
+          <li className="flex items-start gap-3 text-sm leading-7 text-[#A9C0CA]">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#49D6C8]" />
+            با پاک کردن داده‌های مرورگر ممکن است اطلاعات برنامه حذف شوند.
+          </li>
+
+          <li className="flex items-start gap-3 text-sm leading-7 text-[#A9C0CA]">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#49D6C8]" />
+            در نسخه فعلی نیازی به ساخت حساب یا رمز عبور ندارید.
+          </li>
+
+          <li className="flex items-start gap-3 text-sm leading-7 text-[#A9C0CA]">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#49D6C8]" />
+            اطلاعات بین دستگاه‌های مختلف همگام‌سازی نمی‌شوند.
+          </li>
+        </ul>
       </div>
     </div>
   );

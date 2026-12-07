@@ -26,7 +26,8 @@ function TagsPage() {
   const [editingTag, setEditingTag] = useState<Tag | null>(null);
   const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
 
-const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
+  const loading =
+    Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
 
   // دریافت برچسب‌ها
   useEffect(() => {
@@ -143,14 +144,20 @@ const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
     <main dir="rtl" className="space-y-6">
 
       {/* عنوان صفحه */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#26364A]">
-            برچسب‌ها
-          </h1>
+          <div className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-[#49D6C8]">
+              <FiTag size={20} />
+            </div>
 
-          <p className="mt-2 text-sm text-[#8493A5]">
-            برچسب‌های وظایف خود را مدیریت کنید.
+            <h1 className="text-2xl font-bold text-white">
+              برچسب‌ها
+            </h1>
+          </div>
+
+          <p className="mt-3 text-sm text-[#91AEBB]">
+            برچسب‌های وظایف خود را مدیریت و دسته‌بندی کنید.
           </p>
         </div>
 
@@ -160,7 +167,7 @@ const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
             setEditingTag(null);
             setShowForm(true);
           }}
-          className="flex items-center justify-center gap-2 rounded-xl bg-[#7DA9D8] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#6897C9]"
+          className="flex items-center justify-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70D5CB] active:scale-[0.98]"
         >
           <FiPlus size={18} />
           افزودن برچسب
@@ -185,7 +192,7 @@ const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
       {/* جست‌وجو */}
       <div className="relative">
         <FiSearch
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8493A5]"
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#91AEBB]"
           size={19}
         />
 
@@ -194,37 +201,71 @@ const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="جست‌وجوی برچسب..."
-          className="w-full rounded-xl border border-[#E8EEF5] bg-white py-3 pr-12 pl-4 text-sm text-[#26364A] outline-none transition focus:border-[#7DA9D8]"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.035] py-3.5 pr-12 pl-4 text-sm text-white outline-none transition placeholder:text-[#829EAA] focus:border-[#49D6C8]/50 focus:bg-white/[0.055] focus:ring-2 focus:ring-[#49D6C8]/10"
         />
       </div>
 
+      {/* تعداد برچسب‌ها */}
+      {!loading && user?.id && (
+        <div className="flex items-center justify-between">
+          <p className="text-sm text-[#91AEBB]">
+            همه برچسب‌ها
+          </p>
+
+          <span className="rounded-lg border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] px-3 py-1 text-xs font-medium text-[#70D5CB]">
+            {filteredTags.length.toLocaleString("fa-IR")} برچسب
+          </span>
+        </div>
+      )}
+
       {/* لیست برچسب‌ها */}
       {loading ? (
-        <div className="py-12 text-center text-[#8493A5]">
-          در حال دریافت برچسب‌ها...
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025] py-16">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#49D6C8]/20 border-t-[#49D6C8]" />
+
+          <p className="text-sm text-[#91AEBB]">
+            در حال دریافت برچسب‌ها...
+          </p>
         </div>
       ) : !user?.id ? (
-        <div className="py-12 text-center text-[#8493A5]">
-          برای مشاهده برچسب‌ها وارد حساب کاربری شوید.
+        <div className="rounded-2xl border border-white/10 bg-white/[0.025] py-16 text-center">
+          <FiTag size={38} className="mx-auto text-[#829EAA]" />
+
+          <p className="mt-4 text-sm text-[#A9C0CA]">
+            برای مشاهده برچسب‌ها وارد حساب کاربری شوید.
+          </p>
         </div>
       ) : filteredTags.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#DCE5EF] bg-white py-16 text-center">
-          <FiTag
-            size={38}
-            className="mx-auto text-[#B8C8D9]"
-          />
+        <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.025] px-5 py-16 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] text-[#49D6C8]">
+            <FiTag size={30} />
+          </div>
 
-          <h3 className="mt-4 font-bold text-[#26364A]">
+          <h3 className="mt-5 font-bold text-white">
             {search
               ? "برچسبی پیدا نشد"
               : "هنوز برچسبی ایجاد نکرده‌اید"}
           </h3>
 
-          <p className="mt-2 text-sm text-[#8493A5]">
+          <p className="mt-2 text-sm text-[#91AEBB]">
             {search
               ? "عبارت جست‌وجو را تغییر دهید."
               : "برای شروع، اولین برچسب خود را بسازید."}
           </p>
+
+          {!search && (
+            <button
+              type="button"
+              onClick={() => {
+                setEditingTag(null);
+                setShowForm(true);
+              }}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-2.5 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70D5CB]"
+            >
+              <FiPlus size={17} />
+              ساخت اولین برچسب
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -242,7 +283,6 @@ const loading = Boolean(user?.id) && loadedUserId !== (user?.id ?? null);
           ))}
         </div>
       )}
-
     </main>
   );
 }

@@ -11,7 +11,7 @@ function MainLayout() {
   return (
     <div
       dir="rtl"
-      className="flex min-h-screen flex-col bg-[#F1F6F7] text-[#263D4D] transition-colors duration-300"
+      className="flex min-h-screen flex-col bg-[#102D3B] text-white transition-colors duration-300"
     >
       <Header
         onMenuClick={() => {
@@ -22,7 +22,7 @@ function MainLayout() {
       <div className="grid min-w-0 flex-1 grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)]">
         <Sidebar isOpen={isSidebarOpen} />
 
-        <main className="min-w-0 w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="min-w-0 w-full bg-[#102D3B] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
           <div className="mx-auto w-full max-w-[1600px]">
             <Outlet />
           </div>

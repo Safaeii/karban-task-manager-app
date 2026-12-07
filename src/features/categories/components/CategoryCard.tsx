@@ -39,50 +39,56 @@ function CategoryCard({
     FiFolder;
 
   return (
-    <div className="rounded-2xl border border-[#E8EEF5] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-sm backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-white/[0.055] hover:shadow-xl">
+      {/* نوار رنگی دسته‌بندی */}
+      <div
+        className="absolute right-0 top-0 h-full w-1 opacity-70 transition-opacity group-hover:opacity-100"
+        style={{ backgroundColor: category.color }}
+      />
+
       {/* آیکون و اطلاعات دسته‌بندی */}
       <div className="flex items-center gap-3">
         <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10"
           style={{
             backgroundColor: `${category.color}20`,
             color: category.color,
           }}
         >
-          <Icon size={23} />
+          <Icon size={22} />
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-bold text-[#26364A]">
+          <h3 className="truncate font-bold text-white">
             {category.name}
           </h3>
 
-          <p className="mt-1 text-sm text-[#8493A5]">
-            {taskCount} وظیفه
+          <p className="mt-1 text-sm text-[#91AEBB]">
+            {taskCount.toLocaleString("fa-IR")} وظیفه
           </p>
         </div>
       </div>
 
       {/* جداکننده */}
-      <div className="my-5 border-t border-[#E8EEF5]" />
+      <div className="my-5 border-t border-white/[0.08]" />
 
       {/* دکمه‌های عملیات */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => onEdit(category)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#F1F6FC] px-3 py-2.5 text-sm font-medium text-[#527FAE] transition hover:bg-[#E4EFFB]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] px-3 py-2.5 text-sm font-medium text-[#70E8DC] transition hover:border-[#49D6C8]/30 hover:bg-[#49D6C8]/15"
         >
-          <FiEdit2 size={16} />
+          <FiEdit2 size={15} />
           ویرایش
         </button>
 
         <button
           type="button"
           onClick={() => onDelete(category.id)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-500 transition hover:bg-red-100"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.06] px-3 py-2.5 text-sm font-medium text-red-300 transition hover:border-red-400/30 hover:bg-red-400/15"
         >
-          <FiTrash2 size={16} />
+          <FiTrash2 size={15} />
           حذف
         </button>
       </div>

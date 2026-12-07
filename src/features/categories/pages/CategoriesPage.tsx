@@ -18,57 +18,64 @@ import type { Task } from "../../tasks/types/task";
 import CategoryCard from "../components/CategoryCard";
 import CreateCategoryForm from "../components/CreateCategoryForm";
 
+import {
+  FiPlus,
+  FiSearch,
+  FiFolder,
+  FiLayers,
+} from "react-icons/fi";
+
 function CategoriesPage() {
   const { user } = useAuthContext();
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
 
-const [loading, setLoading] = useState(false);
-const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editingCategory, setEditingCategory] =
     useState<Category | null>(null);
   const [search, setSearch] = useState("");
 
   // دریافت دسته‌بندی‌ها و وظایف
-useEffect(() => {
-  if (!user?.id) return;
+  useEffect(() => {
+    if (!user?.id) return;
 
-  const userId = user.id;
-  let isActive = true;
+    const userId = user.id;
+    let isActive = true;
 
-  async function loadData() {
-    try {
-      setLoading(true);
+    async function loadData() {
+      try {
+        setLoading(true);
 
-      const [categoriesData, tasksData] = await Promise.all([
-        getCategories(userId),
-        getTasks(userId),
-      ]);
+        const [categoriesData, tasksData] = await Promise.all([
+          getCategories(userId),
+          getTasks(userId),
+        ]);
 
-      if (!isActive) return;
+        if (!isActive) return;
 
-      setCategories(categoriesData);
-      setTasks(tasksData);
-      setLoadedUserId(userId);
-    } catch (error) {
-      if (isActive) {
-        console.error("Error loading categories:", error);
-      }
-    } finally {
-      if (isActive) {
-        setLoading(false);
+        setCategories(categoriesData);
+        setTasks(tasksData);
+        setLoadedUserId(userId);
+      } catch (error) {
+        if (isActive) {
+          console.error("Error loading categories:", error);
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
       }
     }
-  }
 
-  loadData();
+    loadData();
 
-  return () => {
-    isActive = false;
-  };
-}, [user?.id]);
+    return () => {
+      isActive = false;
+    };
+  }, [user?.id]);
 
   // افزودن دسته‌بندی
   async function handleCreateCategory(data: {
@@ -161,30 +168,41 @@ useEffect(() => {
   }
 
   return (
-    <main dir="rtl" className="space-y-6">
+    <main dir="rtl" className="space-y-6 text-white">
 
       {/* عنوان صفحه */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#26364A]">
-            دسته‌بندی‌ها
-          </h1>
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] sm:p-6">
+        <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]" />
 
-          <p className="mt-2 text-sm text-[#8493A5]">
-            وظایف خودت رو بر اساس دسته‌بندی مدیریت کن.
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-[#70E8DC]">
+              <FiLayers size={22} />
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold text-white sm:text-2xl">
+                دسته‌بندی‌ها
+              </h1>
+
+              <p className="mt-1 text-xs text-[#91AEBB] sm:text-sm">
+                وظایف خودت رو بر اساس دسته‌بندی مدیریت کن.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setEditingCategory(null);
+              setShowForm(true);
+            }}
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:bg-[#70D5CB]"
+          >
+            <FiPlus size={18} />
+            افزودن دسته‌بندی
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            setEditingCategory(null);
-            setShowForm(true);
-          }}
-          className="rounded-xl bg-[#7DA9D8] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#6897C9]"
-        >
-          + افزودن دسته‌بندی
-        </button>
       </div>
 
       {/* فرم افزودن و ویرایش */}
@@ -205,47 +223,93 @@ useEffect(() => {
         />
       )}
 
-      {/* جست‌وجوی دسته‌بندی‌ها */}
-      <div className="rounded-2xl border border-[#E8EEF5] bg-white p-4">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="جست‌وجوی دسته‌بندی..."
-          className="w-full bg-transparent text-sm text-[#26364A] outline-none placeholder:text-[#8493A5]"
-        />
+      {/* جست‌وجو و تعداد دسته‌بندی‌ها */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 backdrop-blur-[3px] transition focus-within:border-[#49D6C8]/40">
+          <FiSearch className="shrink-0 text-[#70E8DC]" size={18} />
+
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="جست‌وجوی دسته‌بندی..."
+            className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#829EAA]"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3">
+          <FiFolder className="text-[#70E8DC]" size={17} />
+
+          <span className="text-xs text-[#A9C0CA]">
+            تعداد دسته‌بندی‌ها:
+          </span>
+
+          <span className="text-sm font-bold text-white">
+            {categories.length.toLocaleString("fa-IR")}
+          </span>
+        </div>
       </div>
 
       {/* نمایش دسته‌بندی‌ها */}
-{!user?.id || loadedUserId !== user.id || loading ? (
-  <div className="py-12 text-center text-[#8493A5]">
-    در حال دریافت دسته‌بندی‌ها...
-  </div>
-) : filteredCategories.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#E8EEF5] bg-white py-12 text-center">
-          <p className="font-medium text-[#26364A]">
+      {!user?.id || loadedUserId !== user.id || loading ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025] py-14">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#49D6C8]" />
+
+          <p className="text-sm text-[#91AEBB]">
+            در حال دریافت دسته‌بندی‌ها...
+          </p>
+        </div>
+      ) : filteredCategories.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.025] py-14">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#49D6C8]/10 text-[#70E8DC]">
+            <FiFolder size={26} />
+          </div>
+
+          <p className="font-bold text-white">
             دسته‌بندی‌ای پیدا نشد
           </p>
 
-          <p className="mt-2 text-sm text-[#8493A5]">
+          <p className="mt-2 text-sm text-[#829EAA]">
             می‌تونی یک دسته‌بندی جدید ایجاد کنی.
           </p>
+
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              className="mt-4 text-xs font-medium text-[#70E8DC] transition hover:text-white"
+            >
+              پاک کردن جست‌وجو
+            </button>
+          )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredCategories.map((category) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-              taskCount={getCategoryTaskCount(category.id)}
-              onEdit={(category) => {
-                setEditingCategory(category);
-                setShowForm(true);
-              }}
-              onDelete={handleDeleteCategory}
-            />
-          ))}
-        </div>
+        <>
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-white">
+              همه دسته‌بندی‌ها
+            </h2>
+
+            <span className="text-xs text-[#829EAA]">
+              {filteredCategories.length.toLocaleString("fa-IR")} نتیجه
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredCategories.map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                taskCount={getCategoryTaskCount(category.id)}
+                onEdit={(category) => {
+                  setEditingCategory(category);
+                  setShowForm(true);
+                }}
+                onDelete={handleDeleteCategory}
+              />
+            ))}
+          </div>
+        </>
       )}
     </main>
   );

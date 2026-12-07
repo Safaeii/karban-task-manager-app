@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import type { Task, TaskPriority } from "../types/task";
 import type { Category } from "../../categories/types/category";
 
+import { FiPlus, FiSave, FiX } from "react-icons/fi";
+
 interface CreateTaskFormProps {
   onSubmit: (task: {
     title: string;
@@ -52,20 +54,44 @@ function CreateTaskForm({
     });
   }
 
+  const fieldClass =
+    "w-full rounded-xl border border-white/10 bg-[#102D3B]/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#6F8C99] focus:border-[#49D6C8]/50 focus:ring-2 focus:ring-[#49D6C8]/10";
+
+  const labelClass =
+    "mb-2 block text-sm font-medium text-[#B8CCD5]";
+
   return (
     <form
       onSubmit={handleSubmit}
       dir="rtl"
-      className="w-full rounded-2xl border border-[#E8EEF5] bg-white p-5 shadow-sm sm:p-6"
+      className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-sm backdrop-blur-[3px] sm:p-6"
     >
-      <h2 className="mb-5 text-lg font-bold text-[#26364A]">
-        {initialTask ? "ویرایش وظیفه" : "افزودن وظیفه جدید"}
-      </h2>
+      {/* نوار تزئینی */}
+      <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]/70" />
+
+      {/* عنوان فرم */}
+      <div className="mb-6 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#49D6C8]/20 bg-[#49D6C8]/10 text-[#70E8DC]">
+          {initialTask ? <FiSave size={19} /> : <FiPlus size={20} />}
+        </div>
+
+        <div>
+          <h2 className="text-lg font-bold text-white">
+            {initialTask ? "ویرایش وظیفه" : "افزودن وظیفه جدید"}
+          </h2>
+
+          <p className="mt-1 text-xs text-[#829EAA]">
+            {initialTask
+              ? "اطلاعات وظیفه را ویرایش کنید"
+              : "وظیفه جدیدت را به برنامه اضافه کن"}
+          </p>
+        </div>
+      </div>
 
       <div className="space-y-4">
         {/* عنوان وظیفه */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-[#26364A]">
+          <label className={labelClass}>
             عنوان وظیفه
           </label>
 
@@ -75,13 +101,13 @@ function CreateTaskForm({
             onChange={(e) => setTitle(e.target.value)}
             placeholder="مثلاً طراحی صفحه ورود"
             required
-            className="w-full rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3 text-sm outline-none transition focus:border-[#7DA9D8] focus:ring-2 focus:ring-[#7DA9D8]/20"
+            className={fieldClass}
           />
         </div>
 
         {/* توضیحات */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-[#26364A]">
+          <label className={labelClass}>
             توضیحات
           </label>
 
@@ -90,57 +116,65 @@ function CreateTaskForm({
             onChange={(e) => setDescription(e.target.value)}
             placeholder="توضیحات وظیفه را وارد کنید..."
             rows={3}
-            className="w-full resize-none rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3 text-sm outline-none transition focus:border-[#7DA9D8] focus:ring-2 focus:ring-[#7DA9D8]/20"
+            className={`${fieldClass} resize-none leading-6`}
           />
         </div>
 
-        {/* اولویت */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-[#26364A]">
-            اولویت وظیفه
-          </label>
+        {/* اولویت و دسته‌بندی */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className={labelClass}>
+              اولویت وظیفه
+            </label>
 
-          <select
-            value={priority}
-            onChange={(e) =>
-              setPriority(e.target.value as TaskPriority)
-            }
-            className="w-full rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3 text-sm outline-none transition focus:border-[#7DA9D8]"
-          >
-            <option value="low">کم</option>
-            <option value="medium">متوسط</option>
-            <option value="high">زیاد</option>
-          </select>
-        </div>
+            <select
+              value={priority}
+              onChange={(e) =>
+                setPriority(e.target.value as TaskPriority)
+              }
+              className={fieldClass}
+            >
+              <option className="bg-[#183B4B]" value="low">کم</option>
+              <option className="bg-[#183B4B]" value="medium">متوسط</option>
+              <option className="bg-[#183B4B]" value="high">زیاد</option>
+            </select>
+          </div>
 
-        {/* دسته‌بندی */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-[#26364A]">
-            دسته‌بندی وظیفه
-          </label>
+          <div>
+            <label className={labelClass}>
+              دسته‌بندی وظیفه
+            </label>
 
-          <select
-            value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
-            className="w-full rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3 text-sm outline-none transition focus:border-[#7DA9D8]"
-          >
-            <option value="">بدون دسته‌بندی</option>
-
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
+            <select
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+              className={fieldClass}
+            >
+              <option className="bg-[#183B4B]" value="">
+                بدون دسته‌بندی
               </option>
-            ))}
-          </select>
+
+              {categories.map((category) => (
+                <option
+                  className="bg-[#183B4B]"
+                  key={category.id}
+                  value={category.id}
+                >
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {/* دکمه‌ها */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 border-t border-white/[0.08] pt-5">
           <button
             type="submit"
             disabled={!title.trim()}
-            className="w-full rounded-xl bg-[#7DA9D8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6796C9] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:bg-[#70D5CB] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
+            {initialTask ? <FiSave size={17} /> : <FiPlus size={18} />}
             {initialTask ? "ذخیره تغییرات" : "افزودن وظیفه"}
           </button>
 
@@ -148,8 +182,9 @@ function CreateTaskForm({
             <button
               type="button"
               onClick={onCancel}
-              className="w-full rounded-xl border border-[#E8EEF5] px-5 py-3 text-sm font-semibold text-[#8493A5] transition hover:bg-[#F8FAFC] sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-[#B8CCD5] transition hover:border-white/20 hover:bg-white/[0.07] sm:w-auto"
             >
+              <FiX size={17} />
               انصراف
             </button>
           )}

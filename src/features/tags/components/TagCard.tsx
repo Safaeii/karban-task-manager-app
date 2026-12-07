@@ -16,40 +16,57 @@ function TagCard({
   onDelete,
 }: TagCardProps) {
   return (
-    <div className="rounded-2xl border border-[#E8EEF5] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-white/[0.055] hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
+
+      {/* نوار رنگی برچسب */}
+      <div
+        className="absolute right-0 top-0 h-full w-1 opacity-70 transition-opacity group-hover:opacity-100"
+        style={{ backgroundColor: tag.color }}
+      />
 
       <div className="flex items-center gap-3">
-
+        {/* آیکون */}
         <div
-          className="flex h-12 w-12 items-center justify-center rounded-xl"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border"
           style={{
-            backgroundColor: `${tag.color}20`,
+            backgroundColor: `${tag.color}18`,
             color: tag.color,
+            borderColor: `${tag.color}35`,
           }}
         >
           <FiTag size={22} />
         </div>
 
+        {/* اطلاعات */}
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-bold text-[#26364A]">
+          <h3 className="truncate font-bold text-white">
             {tag.name}
           </h3>
 
-          <p className="mt-1 text-sm text-[#8493A5]">
-            {taskCount} وظیفه
+          <p className="mt-1 text-sm text-[#91AEBB]">
+            {taskCount.toLocaleString("fa-IR")} وظیفه
           </p>
         </div>
 
+        {/* نشان رنگ */}
+        <div
+          className="h-3 w-3 shrink-0 rounded-full"
+          style={{
+            backgroundColor: tag.color,
+            boxShadow: `0 0 10px ${tag.color}70`,
+          }}
+        />
       </div>
 
-      <div className="my-5 border-t border-[#E8EEF5]" />
+      {/* جداکننده */}
+      <div className="my-5 border-t border-white/[0.08]" />
 
+      {/* دکمه‌ها */}
       <div className="flex items-center gap-3">
-
         <button
           type="button"
           onClick={() => onEdit(tag)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#F1F6FC] px-3 py-2.5 text-sm font-medium text-[#527FAE] transition hover:bg-[#E4EFFB]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] px-3 py-2.5 text-sm font-medium text-[#70D5CB] transition hover:border-[#49D6C8]/30 hover:bg-[#49D6C8]/15"
         >
           <FiEdit2 size={16} />
           ویرایش
@@ -58,14 +75,12 @@ function TagCard({
         <button
           type="button"
           onClick={() => onDelete(tag.id)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-500 transition hover:bg-red-100"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-400/10 bg-red-400/[0.06] px-3 py-2.5 text-sm font-medium text-red-400 transition hover:border-red-400/25 hover:bg-red-400/15"
         >
           <FiTrash2 size={16} />
           حذف
         </button>
-
       </div>
-
     </div>
   );
 }

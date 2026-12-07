@@ -86,7 +86,7 @@ function Header({ onMenuClick }: HeaderProps) {
             </button>
 
             {isFeaturesOpen && (
-              <div className="absolute right-0 top-10 w-60 overflow-hidden rounded-2xl border border-[#E1EAED] bg-white p-2 text-[#263D4D] shadow-xl">
+<div className="absolute right-0 top-10 w-60 overflow-hidden rounded-2xl border border-white/10 bg-[#183B4B]/95 p-2 text-white shadow-xl backdrop-blur-xl">
                 {featureItems.map((item) => {
                   const Icon = item.icon;
 
@@ -174,22 +174,23 @@ function Header({ onMenuClick }: HeaderProps) {
             </button>
 
             {isProfileOpen && (
-              <div className="absolute left-0 top-12 w-44 rounded-xl border border-[#E1EAED] bg-white p-2 text-[#263D4D] shadow-xl">
-                <Link
-                  to="/settings"
-                  onClick={() => setIsProfileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[#F1F6F7]"
-                >
-                  تنظیمات حساب
-                </Link>
-                <Link
-                  to="/dashboard"
-                  onClick={() => setIsProfileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[#F1F6F7]"
-                >
-                  ورود به پنل
-                </Link>
-              </div>
+     <div className="absolute left-0 top-12 w-44 overflow-hidden rounded-xl border border-white/10 bg-[#183B4B]/95 p-2 text-white shadow-xl backdrop-blur-xl">
+  <Link
+    to="/settings"
+    onClick={() => setIsProfileOpen(false)}
+    className="block rounded-lg px-3 py-2.5 text-sm text-[#D5E7EC] transition hover:bg-white/10 hover:text-[#49D6C8]"
+  >
+    تنظیمات حساب
+  </Link>
+
+  <Link
+    to="/dashboard"
+    onClick={() => setIsProfileOpen(false)}
+    className="block rounded-lg px-3 py-2.5 text-sm text-[#D5E7EC] transition hover:bg-white/10 hover:text-[#49D6C8]"
+  >
+    ورود به پنل
+  </Link>
+</div>
             )}
           </div>
 
