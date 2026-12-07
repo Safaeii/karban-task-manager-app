@@ -17,15 +17,18 @@ const tasks = [
 const dashboardImages = [
   {
     image: `${import.meta.env.BASE_URL}images/dashboard.png`,
-    title: "داشبورد کاربان",
+    title: "آمار و گزارش‌ها",
+
   },
   {
     image: `${import.meta.env.BASE_URL}images/tasks.png`,
-    title: "مدیریت وظایف",
+        title: "داشبورد کاربان",
+
   },
   {
     image: `${import.meta.env.BASE_URL}images/statistics.png`,
-    title: "آمار و گزارش‌ها",
+    title: "مدیریت وظایف",
+
   },
 ];
 
