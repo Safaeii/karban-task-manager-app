@@ -20,95 +20,86 @@ import {
 import { loadSlim } from "@tsparticles/slim";
 
 function LandingPage() {
- 
-const particlesOptions = useMemo<ISourceOptions>(
-  () => ({
-    fullScreen: {
-      enable: false,
-    },
-
-    fpsLimit: 60,
-    detectRetina: true,
-
-    interactivity: {
-      events: {
-        onHover: {
-          enable: true,
-          mode: "grab",
-        },
-        resize: {
-          enable: true,
-        },
+  const particlesOptions = useMemo<ISourceOptions>(
+    () => ({
+      fullScreen: {
+        enable: false,
       },
-      modes: {
-        grab: {
-          distance: 200,
-          links: {
-            opacity: 1,
+      fpsLimit: 60,
+      detectRetina: true,
+
+      interactivity: {
+        events: {
+          onHover: {
+            enable: true,
+            mode: "grab",
+          },
+          resize: {
+            enable: true,
+          },
+        },
+        modes: {
+          grab: {
+            distance: 200,
+            links: {
+              opacity: 1,
+            },
           },
         },
       },
-    },
 
-    particles: {
-      number: {
-        value: 360,
-        density: {
+      particles: {
+        number: {
+          value: 400,
+          density: {
+            enable: true,
+          },
+        },
+        color: {
+          value: ["#FFFFFF", "#8AFFF0", "#49D6C8", "#B8F7F1"],
+        },
+        shape: {
+          type: "circle",
+        },
+        opacity: {
+          value: {
+            min: 0.7,
+            max: 1,
+          },
+          animation: {
+            enable: true,
+            speed: 0.8,
+            minimumValue: 0.45,
+            sync: false,
+          },
+        },
+        size: {
+          value: {
+            min: 1,
+            max: 2.8,
+          },
+        },
+        links: {
           enable: true,
+          distance: 125,
+          color: "#70E8DC",
+          opacity: 0.65,
+          width: 1,
         },
-      },
-
-      color: {
-        value: ["#FFFFFF", "#8AFFF0", "#49D6C8", "#B8F7F1"],
-      },
-
-      shape: {
-        type: "circle",
-      },
-
-      opacity: {
-        value: {
-          min: 0.7,
-          max: 1,
-        },
-        animation: {
+        move: {
           enable: true,
           speed: 0.8,
-          minimumValue: 0.45,
-          sync: false,
+          direction: "none",
+          random: true,
+          straight: false,
+          outModes: {
+            default: "out",
+          },
         },
       },
-
-      size: {
-        value: {
-          min: 1,
-          max: 2.8,
-        },
-      },
-
-      links: {
-        enable: true,
-        distance: 125,
-        color: "#70E8DC",
-        opacity: 0.65,
-        width: 1,
-      },
-
-      move: {
-        enable: true,
-        speed: 0.8,
-        direction: "none",
-        random: true,
-        straight: false,
-        outModes: {
-          default: "out",
-        },
-      },
-    },
-  }),
-  []
-);
-
+    }),
+    []
+  );
 
   useEffect(() => {
     let container:
@@ -150,99 +141,103 @@ const particlesOptions = useMemo<ISourceOptions>(
   return (
     <main
       dir="rtl"
-      className="min-h-screen overflow-hidden bg-[#102D3B]"
+      className="relative isolate min-h-screen overflow-hidden bg-[#102D3B]"
     >
-      {/* Hero Section */}
-      <section
-        id="home"
-        className="relative isolate mx-auto flex max-w-7xl flex-col items-center overflow-hidden bg-[#102D3B] px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
-      >
-        {/* Particles Network */}
-        <div
-          id="landing-particles"
-          className="pointer-events-none absolute inset-0 z-[1]"
-        />
+      {/* Particles Background - کل صفحه */}
+      <div
+        id="landing-particles"
+        className="pointer-events-auto absolute inset-0 z-0"
+      />
 
-        {/* Hero Content */}
-        <div className="relative z-10 mx-auto w-full max-w-3xl pt-4 text-center sm:pt-6">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#49A6A0]/40 bg-[#203B50]/90 px-5 py-2.5 text-sm font-semibold text-[#8ADBD3] shadow-sm backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-[#49A6A0]" />
-              مدیریت هوشمند کارها
-            </span>
+      {/* Page Content */}
+      <div className="relative z-10">
 
-            <h1 className="mx-auto max-w-3xl text-3xl font-black leading-[1.5] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
-              کارهات رو مدیریت کن،
-              <span className="block text-[#49A6A0]">
-                به اهدافت نزدیک‌تر شو
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#C0D2D9] sm:mt-6 sm:text-base md:text-lg">
-              با کاربان وظایفت رو مدیریت کن، برای اهدافت برنامه‌ریزی کن
-              و هر روز یک قدم به موفقیت نزدیک‌تر شو.
-            </p>
-
-            {/* Action Buttons */}
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row">
-              <Link
-                to="/register"
-                className="rounded-xl bg-[#49A6A0] px-8 py-3.5 font-bold text-white shadow-lg shadow-[#49A6A0]/20 transition duration-300 hover:-translate-y-1 hover:bg-[#3D918C] hover:shadow-xl"
-              >
-                شروع رایگان
-              </Link>
-
-              <Link
-                to="/login"
-                className="rounded-xl border border-[#49A6A0]/40 bg-[#203B50]/90 px-8 py-3.5 font-bold text-white shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#49A6A0] hover:bg-[#315D70]"
-              >
-                ورود به حساب
-              </Link>
-            </div>
-
-            {/* Benefits */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-xs text-[#C0D2D9] sm:mt-8 sm:gap-x-9 sm:text-sm">
-              <span className="flex items-center gap-2">
-                <FiCheckCircle className="text-base text-[#49A6A0]" />
-                مدیریت آسان وظایف
+        {/* Hero Section */}
+        <section
+          id="home"
+          className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
+        >
+          {/* Hero Content */}
+          <div className="mx-auto w-full max-w-5xl rounded-2xl border border-white/10 bg-[#173B4B]/15 px-4 py-8 text-center shadow-xl backdrop-blur-[3px] sm:px-8 sm:py-10 lg:px-12">
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#49A6A0]/40 bg-[#203B50]/50 px-5 py-2.5 text-sm font-semibold text-[#8ADBD3] shadow-sm backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#49A6A0]" />
+                مدیریت هوشمند کارها
               </span>
 
-              <span className="flex items-center gap-2">
-                <FiTarget className="text-base text-[#49A6A0]" />
-                تمرکز روی اهداف
-              </span>
+              <h1 className="mx-auto max-w-3xl text-3xl font-black leading-[1.5] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+                کارهات رو مدیریت کن،
+                <span className="block text-[#49A6A0]">
+                  به اهدافت نزدیک‌تر شو
+                </span>
+              </h1>
 
-              <span className="flex items-center gap-2">
-                <FiTrendingUp className="text-base text-[#49A6A0]" />
-                پیگیری پیشرفت
-              </span>
-            </div>
-          </motion.div>
-        </div>
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#C0D2D9] sm:mt-6 sm:text-base md:text-lg">
+                با کاربان وظایفت رو مدیریت کن، برای اهدافت برنامه‌ریزی کن
+                و هر روز یک قدم به موفقیت نزدیک‌تر شو.
+              </p>
 
-        {/* Dashboard Preview */}
-        <div className="relative z-10 mt-10 w-full sm:mt-12">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <HeroDashboard />
-          </motion.div>
-        </div>
-      </section>
+              {/* Action Buttons */}
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row">
+                <Link
+                  to="/register"
+                  className="rounded-xl bg-[#49A6A0] px-8 py-3.5 font-bold text-white shadow-lg shadow-[#49A6A0]/20 transition duration-300 hover:-translate-y-1 hover:bg-[#3D918C] hover:shadow-xl"
+                >
+                  شروع رایگان
+                </Link>
 
-      {/* Features Section */}
-      <section
-        id="features"
-        className="relative z-10 bg-[#102D3B] py-14 sm:py-20"
-      >
-        <Features />
-      </section>
+                <Link
+                  to="/login"
+                  className="rounded-xl border border-[#49A6A0]/40 bg-[#203B50]/50 px-8 py-3.5 font-bold text-white shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#49A6A0] hover:bg-[#315D70]"
+                >
+                  ورود به حساب
+                </Link>
+              </div>
+
+              {/* Benefits */}
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-xs text-[#C0D2D9] sm:mt-8 sm:gap-x-9 sm:text-sm">
+                <span className="flex items-center gap-2">
+                  <FiCheckCircle className="text-base text-[#49A6A0]" />
+                  مدیریت آسان وظایف
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <FiTarget className="text-base text-[#49A6A0]" />
+                  تمرکز روی اهداف
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <FiTrendingUp className="text-base text-[#49A6A0]" />
+                  پیگیری پیشرفت
+                </span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Dashboard Preview */}
+          <div className="relative mt-10 w-full sm:mt-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <HeroDashboard />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+<section
+  id="features"
+  className="relative mx-auto mt-10 mb-10 w-full max-w-5xl rounded-3xl border border-white/10 bg-[#173B4B]/15 px-4 py-14 shadow-xl backdrop-blur-[3px] sm:mt-12 sm:px-8 sm:py-20 lg:px-10"
+>
+  <Features />
+</section>
+      </div>
     </main>
   );
 }

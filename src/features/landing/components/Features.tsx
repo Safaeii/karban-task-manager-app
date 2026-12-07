@@ -52,81 +52,74 @@ function Features() {
     <section
       id="features"
       dir="rtl"
-      className="relative isolate mx-auto w-full max-w-7xl overflow-hidden px-4 py-20 sm:px-6 sm:py-24"
+ className="relative mx-auto w-full max-w-5xl px-4 pt-10 pb-4 sm:px-6 sm:pt-12 sm:pb-5 lg:px-8"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute -right-32 top-20 -z-10 h-72 w-72 rounded-full bg-[#49D6C8]/10 blur-[100px]" />
-      <div className="pointer-events-none absolute -left-32 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#315D70]/30 blur-[100px]" />
-
       {/* Section Heading */}
       <motion.div
-        initial={{ opacity: 0, y: 25 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mx-auto mb-14 max-w-2xl text-center"
+        className="mx-auto mb-7 max-w-2xl text-center sm:mb-9"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#49A6A0]/30 bg-[#173B4B]/70 px-4 py-2 text-sm font-semibold text-[#8AFFF0] shadow-lg shadow-black/10 backdrop-blur-xl">
-          <span className="h-2 w-2 rounded-full bg-[#49D6C8] shadow-[0_0_10px_#49D6C8]" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-[#70E8DC] backdrop-blur-[3px]">
+          <span className="h-2 w-2 rounded-full bg-[#49D6C8]" />
           امکانات کاربان
         </span>
 
-        <h2 className="mt-5 text-2xl font-black leading-relaxed text-white sm:text-3xl md:text-4xl">
+        <h2 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl md:text-4xl">
           همه‌چیز برای مدیریت بهتر زمان
         </h2>
 
-        <p className="mt-4 text-sm leading-8 text-[#B8CCD5] sm:text-base">
+        <p className="mt-3 text-sm leading-7 text-[#B8CCD5] sm:text-base">
           ابزارهای ساده و کاربردی برای اینکه هیچ کاری از برنامه‌ات جا نمونه.
         </p>
       </motion.div>
 
       {/* Main Feature Cards */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {features.map((feature, index) => {
           const Icon = feature.icon;
 
           return (
             <motion.div
               key={feature.number}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.6,
-                delay: index * 0.15,
+                duration: 0.5,
+                delay: index * 0.12,
               }}
-              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#173B4B]/65 p-7 shadow-[0_15px_45px_-25px_rgba(0,0,0,0.6)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#49D6C8]/50 hover:bg-[#1B4657]/80 hover:shadow-[0_25px_60px_-25px_rgba(73,214,200,0.2)]"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-4 backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-white/[0.05] sm:p-5"
             >
-              {/* Card Glow */}
-              <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#49D6C8]/0 blur-3xl transition-all duration-500 group-hover:bg-[#49D6C8]/15" />
-
               {/* Card Number */}
-              <span className="absolute left-7 top-6 text-4xl font-black text-white/10 transition-colors duration-300 group-hover:text-[#49D6C8]/25">
+              <span className="absolute left-5 top-4 text-3xl font-black text-white/10 transition-colors group-hover:text-white/20 sm:text-4xl">
                 {feature.number}
               </span>
 
               {/* Icon */}
-              <div className="relative mb-7 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#49D6C8]/20 bg-[#49A6A0]/15 text-[#70E8DC] transition-all duration-300 group-hover:scale-110 group-hover:border-[#49D6C8]/50 group-hover:bg-[#49A6A0] group-hover:text-[#102D3B] group-hover:shadow-[0_0_30px_rgba(73,214,200,0.25)]">
-                <Icon size={28} strokeWidth={1.8} />
+              <div className="relative mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#49D6C8]/15 bg-white/[0.03] text-[#70E8DC] transition-all duration-300 group-hover:border-[#49D6C8]/40 group-hover:bg-[#49A6A0]/10 sm:h-14 sm:w-14">
+                <Icon size={24} strokeWidth={1.8} />
               </div>
 
               {/* Text */}
-              <h3 className="relative text-lg font-black text-white transition-colors group-hover:text-[#70E8DC]">
+              <h3 className="relative text-base font-black text-white transition-colors group-hover:text-[#70E8DC]">
                 {feature.title}
               </h3>
 
-              <p className="relative mt-3 text-sm leading-8 text-[#B8CCD5]">
+              <p className="relative mt-2 flex-1 text-xs leading-7 text-[#B8CCD5] sm:text-sm">
                 {feature.description}
               </p>
 
               {/* Bottom Decoration */}
-              <div className="relative mt-6 flex items-center justify-between">
+              <div className="relative mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
                 <span className="text-xs font-medium text-[#91AEBB] transition-colors group-hover:text-[#70E8DC]">
                   بیشتر بدانید
                 </span>
 
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#B8CCD5] transition-all duration-300 group-hover:border-[#49D6C8]/40 group-hover:bg-[#49A6A0] group-hover:text-[#102D3B]">
-                  <FiArrowUpLeft size={18} />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.025] text-[#B8CCD5] transition-all duration-300 group-hover:border-[#49D6C8]/30 group-hover:text-[#70E8DC]">
+                  <FiArrowUpLeft size={17} />
                 </span>
               </div>
             </motion.div>
@@ -135,25 +128,25 @@ function Features() {
       </div>
 
       {/* Extra Features */}
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         {extraFeatures.map((feature, index) => {
           const Icon = feature.icon;
 
           return (
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-[#173B4B]/55 p-5 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/40 hover:bg-[#1B4657]/80 hover:shadow-[0_15px_40px_-20px_rgba(73,214,200,0.2)]"
+              transition={{ duration: 0.5, delay: index * 0.12 }}
+              className="group flex min-h-[85px] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025] p-3 backdrop-blur-[3px] transition duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-white/[0.05] sm:p-4"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#49D6C8]/20 bg-[#49A6A0]/15 text-[#70E8DC] transition-all duration-300 group-hover:bg-[#49A6A0] group-hover:text-[#102D3B]">
-                <Icon size={22} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-[#70E8DC] transition-all duration-300 group-hover:border-[#49D6C8]/30 group-hover:bg-[#49A6A0]/10 sm:h-11 sm:w-11">
+                <Icon size={20} />
               </div>
 
-              <div>
-                <h3 className="font-bold text-white transition-colors group-hover:text-[#70E8DC]">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-white transition-colors group-hover:text-[#70E8DC] sm:text-base">
                   {feature.title}
                 </h3>
 
