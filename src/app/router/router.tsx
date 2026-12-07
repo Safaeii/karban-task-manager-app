@@ -10,13 +10,19 @@ import DashboardPage from "../../features/dashboard/pages/DashboardPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
 import LoginPage from "../../features/auth/pages/LoginPage";
 import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
+
 import LandingPage from "../../features/landing/pages/LandingPage";
+import AboutPage from "../../features/about/pages/AboutPage";
 
 import TasksPage from "../../features/tasks/pages/TasksPage";
+import CalendarPage from "../../features/calendar/pages/CalendarPage";
+import GoalsPage from "../../features/goals/pages/GoalsPage";
+import RemindersPage from "../../features/reminders/pages/RemindersPage";
+import ReportsPage from "../../features/reports/pages/ReportsPage";
+
 import CategoriesPage from "../../features/categories/pages/CategoriesPage";
 import TagsPage from "../../features/tags/pages/TagsPage";
 import SettingsPage from "../../features/settings/pages/SettingsPage";
-import AboutPage from "../../features/about/pages/AboutPage";
 
 // ساختار مشترک صفحات محافظت‌شده
 const protectedPage = (element: React.ReactNode) => ({
@@ -35,7 +41,7 @@ const protectedPage = (element: React.ReactNode) => ({
 
 const router = createBrowserRouter(
   [
-    // صفحه اصلی
+    // صفحات عمومی
     {
       path: "/",
       element: (
@@ -46,8 +52,6 @@ const router = createBrowserRouter(
         </>
       ),
     },
-
-    // درباره ما
     {
       path: "/about",
       element: (
@@ -58,38 +62,6 @@ const router = createBrowserRouter(
         </>
       ),
     },
-
-    // داشبورد
-    {
-      path: "/dashboard",
-      ...protectedPage(<DashboardPage />),
-    },
-
-    // وظایف
-    {
-      path: "/tasks",
-      ...protectedPage(<TasksPage />),
-    },
-
-    // دسته‌بندی‌ها
-    {
-      path: "/categories",
-      ...protectedPage(<CategoriesPage />),
-    },
-
-    // برچسب‌ها
-    {
-      path: "/tags",
-      ...protectedPage(<TagsPage />),
-    },
-
-    // تنظیمات
-    {
-      path: "/settings",
-      ...protectedPage(<SettingsPage />),
-    },
-
-    // ثبت‌نام
     {
       path: "/register",
       element: (
@@ -100,8 +72,6 @@ const router = createBrowserRouter(
         </>
       ),
     },
-
-    // ورود
     {
       path: "/login",
       element: (
@@ -111,6 +81,44 @@ const router = createBrowserRouter(
           <Footer />
         </>
       ),
+    },
+
+    // صفحات خصوصی
+    {
+      path: "/dashboard",
+      ...protectedPage(<DashboardPage />),
+    },
+    {
+      path: "/tasks",
+      ...protectedPage(<TasksPage />),
+    },
+    {
+      path: "/calendar",
+      ...protectedPage(<CalendarPage />),
+    },
+    {
+      path: "/goals",
+      ...protectedPage(<GoalsPage />),
+    },
+    {
+      path: "/reminders",
+      ...protectedPage(<RemindersPage />),
+    },
+    {
+      path: "/reports",
+      ...protectedPage(<ReportsPage />),
+    },
+    {
+      path: "/categories",
+      ...protectedPage(<CategoriesPage />),
+    },
+    {
+      path: "/tags",
+      ...protectedPage(<TagsPage />),
+    },
+    {
+      path: "/settings",
+      ...protectedPage(<SettingsPage />),
     },
   ],
   {

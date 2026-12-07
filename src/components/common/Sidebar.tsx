@@ -6,6 +6,10 @@ import {
   FiSettings,
   FiTag,
   FiFolder,
+  FiCalendar,
+  FiBarChart2,
+  FiTarget,
+  FiBell,
 } from "react-icons/fi";
 
 const menuItems = [
@@ -18,6 +22,26 @@ const menuItems = [
     title: "وظایف من",
     path: "/tasks",
     icon: FiCheckSquare,
+  },
+  {
+    title: "تقویم",
+    path: "/calendar",
+    icon: FiCalendar,
+  },
+  {
+    title: "اهداف من",
+    path: "/goals",
+    icon: FiTarget,
+  },
+  {
+    title: "یادآورها",
+    path: "/reminders",
+    icon: FiBell,
+  },
+  {
+    title: "آمار و گزارش‌ها",
+    path: "/reports",
+    icon: FiBarChart2,
   },
   {
     title: "دسته‌بندی‌ها",
