@@ -1,203 +1,274 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   FiMenu,
-  FiUser,
   FiX,
-  FiChevronLeft,
+  FiChevronDown,
+  FiSearch,
+  FiBell,
+  FiUser,
+  FiClock,
+  FiTarget,
+  FiTrendingUp,
+  FiZap,
+  FiUsers,
+  FiBookOpen,
+  FiPhone,
 } from "react-icons/fi";
 
-import { Link } from "react-router-dom";
-import { useAuthContext } from "../../features/auth/hooks/useAuthContext";
+type HeaderProps = {
+  onMenuClick: () => void;
+};
 
-interface HeaderProps {
-  onMenuClick?: () => void;
-}
+const featureItems = [
+  { title: "مدیریت وظایف", icon: FiTarget, soon: false },
+  { title: "مدیریت زمان", icon: FiClock, soon: false },
+  { title: "پیگیری اهداف", icon: FiTrendingUp, soon: false },
+  { title: "گزارش عملکرد", icon: FiBookOpen, soon: false },
+  { title: "بهره‌وری شخصی", icon: FiZap, soon: false },
+  { title: "مدیریت تیمی", icon: FiUsers, soon: true },
+];
 
 function Header({ onMenuClick }: HeaderProps) {
-  const { user, profile } = useAuthContext();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [featuresMenuOpen, setFeaturesMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
-  const navLinks = [
-    { label: "خانه", to: "/#home" },
-    { label: "امکانات", to: "/#features" },
-    { label: "درباره ما", to: "/about" },
-  ];
-
-  const features = [
-    { label: "مدیریت زمان", to: "/features/time-management" },
-    { label: "افزایش بهره‌وری", to: "/features/productivity" },
-    { label: "پیگیری پیشرفت", to: "/features/progress" },
-    { label: "نظم شخصی", to: "/features/personal-organization" },
-    {
-      label: "مدیریت تیمی",
-      to: "/features/team-management",
-      comingSoon: true,
-    },
-  ];
-
-  const navLinkClass =
-    "relative py-2 text-sm font-medium text-white/90 transition-colors duration-200 hover:text-white";
+  const username = "کاربر";
 
   return (
-    <header
-      dir="rtl"
-      className="sticky top-0 z-50 w-full bg-[#7DA9D8] shadow-md"
-    >
-      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* لوگو */}
-        <div className="flex shrink-0 items-center gap-3">
-          {onMenuClick && (
-            <button
-              type="button"
-              onClick={onMenuClick}
-              aria-label="باز کردن منو"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15 md:hidden"
-            >
-              <FiMenu size={23} />
-            </button>
-          )}
+    <header className="relative z-50 border-b border-white/10 bg-[#203B50] text-white shadow-lg shadow-[#203B50]/10">
+      <div className="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-          <Link
-            to="/"
-            className="flex items-center"
-            onClick={() => setMobileMenuOpen(false)}
+        {/* Right side: Logo */}
+        <div className="flex shrink-0 items-center gap-3">
+          <button
+            onClick={onMenuClick}
+            className="rounded-xl p-2 text-white transition hover:bg-white/10 md:hidden"
+            aria-label="باز کردن سایدبار"
           >
-            <img
-              src={`${import.meta.env.BASE_URL}images/karban-logo.png`}
-              alt="لوگوی کاربان"
-              className="h-12 w-auto max-w-[145px] object-contain sm:h-14 sm:max-w-[175px]"
-            />
+            <FiMenu size={22} />
+          </button>
+
+          <Link to="/dashboard" className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#49A6A0] text-xl font-black text-white">
+              ک
+            </div>
+            <div>
+              <h1 className="text-xl font-black tracking-tight">کاربان</h1>
+              <p className="hidden text-[10px] text-[#B8CDD2] sm:block">
+                مدیریت هوشمند کارها
+              </p>
+            </div>
           </Link>
         </div>
 
-        {/* منوی دسکتاپ */}
-        <nav className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) =>
-            link.label === "امکانات" ? (
-              <div key={link.to} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setFeaturesMenuOpen((prev) => !prev)}
-                  className={`${navLinkClass} group inline-flex items-center gap-2`}
-                  aria-expanded={featuresMenuOpen}
-                >
-                  امکانات
-                  <span
-                    className={`text-xs transition-transform duration-200 ${
-                      featuresMenuOpen ? "rotate-180" : ""
-                    }`}
-                  >
-                    ▼
-                  </span>
-                </button>
+        {/* Desktop navigation */}
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
+          <Link
+            to="/"
+            className="whitespace-nowrap text-sm text-[#DCEBED] transition hover:text-[#49A6A0]"
+          >
+            صفحه اصلی
+          </Link>
 
-                {featuresMenuOpen && (
-                  <div className="absolute right-0 top-full z-50 mt-3 w-64 overflow-hidden rounded-2xl border border-[#E8EEF5] bg-white p-2 shadow-xl shadow-[#26364A]/10">
-                    {features.map((feature) => (
-                      <Link
-                        key={feature.to}
-                        to={feature.to}
-                        onClick={() => setFeaturesMenuOpen(false)}
-                        className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-[#26364A] transition-colors duration-200 hover:bg-[#DCEBFA] hover:text-[#527FAF]"
-                      >
-                        {feature.label}
+          {/* Features dropdown */}
+          <div className="relative">
+            <button
+              onClick={() => setIsFeaturesOpen((prev) => !prev)}
+              className="flex items-center gap-1 whitespace-nowrap text-sm text-[#DCEBED] transition hover:text-[#49A6A0]"
+            >
+              امکانات
+              <FiChevronDown
+                className={`transition-transform ${isFeaturesOpen ? "rotate-180" : ""}`}
+              />
+            </button>
 
-                        {feature.comingSoon && (
-                          <span className="rounded-full bg-[#DCEBFA] px-2 py-1 text-[10px] font-medium text-[#527FAF]">
-                            به‌زودی
-                          </span>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+            {isFeaturesOpen && (
+              <div className="absolute right-0 top-10 w-60 overflow-hidden rounded-2xl border border-[#E1EAED] bg-white p-2 text-[#263D4D] shadow-xl">
+                {featureItems.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <div
+                      key={item.title}
+                      className={`flex items-center justify-between rounded-xl px-3 py-3 ${
+                        item.soon
+                          ? "cursor-not-allowed opacity-50"
+                          : "transition hover:bg-[#F1F6F7]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon className="text-[#49A6A0]" size={17} />
+                        <span className="text-sm font-medium">{item.title}</span>
+                      </div>
+                      {item.soon && (
+                        <span className="text-[10px] text-[#8296A1]">
+                          به‌زودی
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            ) : (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`${navLinkClass} group`}
-              >
-                {link.label}
-                <span className="absolute bottom-0 right-0 h-0.5 w-0 rounded-full bg-white transition-all duration-300 group-hover:w-full" />
-              </Link>
-            )
-          )}
+            )}
+          </div>
+
+          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[#8296A1]">
+            <FiBookOpen size={15} />
+            <span>راهنمای استفاده</span>
+            <span className="text-[10px] text-[#49A6A0]">به‌زودی</span>
+          </div>
+
+          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[#8296A1]">
+            <FiBookOpen size={15} />
+            <span>وبلاگ و مقالات</span>
+            <span className="text-[10px] text-[#49A6A0]">به‌زودی</span>
+          </div>
+
+          <Link
+            to="/about"
+            className="whitespace-nowrap text-sm text-[#DCEBED] transition hover:text-[#49A6A0]"
+          >
+            درباره ما
+          </Link>
+
+          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[#8296A1]">
+            <FiPhone size={15} />
+            <span>تماس با ما</span>
+            <span className="text-[10px] text-[#49A6A0]">به‌زودی</span>
+          </div>
         </nav>
 
-        {/* حساب کاربری */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {user ? (
-            <>
-              <div className="hidden items-center gap-3 sm:flex">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white">
-                  <FiUser size={19} />
-                </div>
-
-                <div className="hidden flex-col gap-0.5 xl:flex">
-                  <span className="max-w-[130px] truncate text-sm font-bold text-white">
-                    {profile?.username || "کاربر"}
-                  </span>
-                  <span className="text-[11px] text-white/75">
-                    خوش آمدید
-                  </span>
-                </div>
-              </div>
-
-              <Link
-                to="/dashboard"
-                className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-[#344F70] transition hover:bg-[#EFF4FA] sm:px-4 sm:text-sm"
-              >
-                پنل کاربری
-                <FiChevronLeft size={16} />
-              </Link>
-            </>
-          ) : (
-            <Link
-              to="/dashboard"
-              className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#344F70] shadow-sm transition hover:bg-[#EFF4FA] sm:px-5 sm:text-sm"
-            >
-              ورود به کاربان
-            </Link>
-          )}
-
-          {/* دکمه منوی موبایل */}
+        {/* Left side: User tools */}
+        <div className="flex shrink-0 items-center gap-2">
           <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "بستن منو" : "باز کردن منو"}
-            aria-expanded={mobileMenuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15 lg:hidden"
+            disabled
+            title="جست‌وجو به‌زودی"
+            className="hidden rounded-xl p-2 text-[#C2D2D9] transition hover:bg-white/10 sm:block"
           >
-            {mobileMenuOpen ? <FiX size={23} /> : <FiMenu size={23} />}
+            <FiSearch size={19} />
+          </button>
+
+          <button
+            disabled
+            title="اعلان‌ها به‌زودی"
+            className="hidden rounded-xl p-2 text-[#C2D2D9] transition hover:bg-white/10 sm:block"
+          >
+            <FiBell size={19} />
+          </button>
+
+          <div className="relative">
+            <button
+              onClick={() => setIsProfileOpen((prev) => !prev)}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-2 py-2 transition hover:bg-white/15 sm:px-3"
+            >
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#49A6A0]">
+                <FiUser size={17} />
+              </div>
+              <span className="hidden max-w-24 truncate text-sm sm:block">
+                {username}
+              </span>
+              <FiChevronDown className="hidden sm:block" size={15} />
+            </button>
+
+            {isProfileOpen && (
+              <div className="absolute left-0 top-12 w-44 rounded-xl border border-[#E1EAED] bg-white p-2 text-[#263D4D] shadow-xl">
+                <Link
+                  to="/settings"
+                  onClick={() => setIsProfileOpen(false)}
+                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[#F1F6F7]"
+                >
+                  تنظیمات حساب
+                </Link>
+                <Link
+                  to="/dashboard"
+                  onClick={() => setIsProfileOpen(false)}
+                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[#F1F6F7]"
+                >
+                  ورود به پنل
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="rounded-xl p-2 text-white transition hover:bg-white/10 lg:hidden"
+            aria-label="منوی موبایل"
+          >
+            {isMobileMenuOpen ? <FiX size={23} /> : <FiMenu size={23} />}
           </button>
         </div>
       </div>
 
-      {/* منوی موبایل */}
-      {mobileMenuOpen && (
-        <div className="border-t border-white/20 bg-[#7DA9D8] px-4 py-5 shadow-lg lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-white transition hover:bg-white/15"
-              >
-                {link.label}
-              </Link>
-            ))}
+      {/* Mobile navigation */}
+      {isMobileMenuOpen && (
+        <div className="border-t border-white/10 bg-[#203B50] px-4 py-4 lg:hidden">
+          <nav className="flex flex-col gap-1">
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="rounded-xl px-4 py-3 text-sm transition hover:bg-white/10"
+            >
+              صفحه اصلی
+            </Link>
+
+            <button
+              onClick={() => setIsFeaturesOpen((prev) => !prev)}
+              className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition hover:bg-white/10"
+            >
+              امکانات
+              <FiChevronDown
+                className={`transition-transform ${isFeaturesOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {isFeaturesOpen && (
+              <div className="mr-4 border-r border-[#49A6A0] pr-3">
+                {featureItems.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-center justify-between rounded-lg px-3 py-3 text-sm text-[#DCEBED]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Icon size={16} />
+                        {item.title}
+                      </span>
+                      {item.soon && (
+                        <span className="text-[10px] text-[#49A6A0]">
+                          به‌زودی
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="rounded-xl px-4 py-3 text-sm text-[#8296A1]">
+              راهنمای استفاده — به‌زودی
+            </div>
+            <div className="rounded-xl px-4 py-3 text-sm text-[#8296A1]">
+              وبلاگ و مقالات — به‌زودی
+            </div>
 
             <Link
-              to="/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#344F70]"
+              to="/about"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="rounded-xl px-4 py-3 text-sm transition hover:bg-white/10"
             >
-              پنل کاربری
+              درباره ما
             </Link>
+
+            <div className="rounded-xl px-4 py-3 text-sm text-[#8296A1]">
+              تماس با ما — به‌زودی
+            </div>
           </nav>
         </div>
       )}

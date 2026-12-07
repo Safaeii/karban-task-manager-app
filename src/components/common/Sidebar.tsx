@@ -43,32 +43,57 @@ type SidebarProps = {
 function Sidebar({ isOpen }: SidebarProps) {
   return (
     <aside
-      className={`${
-        isOpen ? "block" : "hidden"
-      } md:block w-full md:w-64 border-b md:border-b-0 md:border-r border-[#E8EEF5] bg-white md:min-h-screen md:shrink-0`}
+      className={`
+        ${isOpen ? "block" : "hidden"}
+        md:block w-full md:w-64 md:min-h-screen md:shrink-0
+        border-b md:border-b-0 md:border-l
+        border-[#315D70]
+        bg-[#203B50]
+        text-white
+        transition-colors duration-300
+      `}
     >
-      <nav className="flex flex-row gap-2 overflow-x-auto p-4 md:flex-col">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
+      <div className="px-4 py-6">
+        <div className="mb-7 hidden px-3 md:block">
+          <p className="text-xs font-medium tracking-wider text-[#9CB5C0]">
+            WORKSPACE
+          </p>
+          <h2 className="mt-2 text-lg font-bold text-white">
+            فضای کاری من
+          </h2>
+        </div>
 
-          return (
-            <NavLink
-              to={item.path}
-              key={item.path}
-              className={({ isActive }) =>
-                `flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors md:w-full ${
-                  isActive
-                    ? "bg-[#7DA9D8] text-white"
-                    : "text-[#8493A5] hover:bg-[#F8FAFC] hover:text-[#26364A]"
-                }`
-              }
-            >
-              <Icon size={19} />
-              <span>{item.title}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+        <nav className="flex flex-row gap-2 overflow-x-auto md:flex-col">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                to={item.path}
+                key={item.path}
+                className={({ isActive }) =>
+                  `
+                    group flex min-h-11 shrink-0 items-center gap-3
+                    rounded-xl px-3 py-3 text-sm font-medium
+                    transition-all duration-200 md:w-full
+                    ${
+                      isActive
+                        ? "bg-[#49A6A0] text-white shadow-lg shadow-black/10"
+                        : "text-[#C2D2D9] hover:bg-[#315D70] hover:text-white"
+                    }
+                  `
+                }
+              >
+                <Icon
+                  size={19}
+                  className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                />
+                <span>{item.title}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
     </aside>
   );
 }

@@ -1,16 +1,19 @@
+
 @import "tailwindcss";
 
 :root {
-  --color-background: #F8FAFC;
-  --color-primary: #7DA9D8;
-  --color-secondary: #DCEBFA;
+  --color-background: #102D3B;
+  --color-primary: #315D70;
+  --color-secondary: #DCEBED;
+  --color-accent: #49A6A0;
   --color-card: #FFFFFF;
-  --color-text: #26364A;
-  --color-muted: #8493A5;
-  --color-border: #E8EEF5;
+  --color-text: #263D4D;
+  --color-muted: #8296A1;
+  --color-border: #E1EAED;
+  --color-sidebar: #203B50;
 
   font-family: "Vazirmatn", Tahoma, sans-serif;
-  color: var(--color-text);
+  color: #F1F6F7;
   background-color: var(--color-background);
 
   font-synthesis: none;
@@ -26,8 +29,55 @@
 html {
   direction: rtl;
   scroll-behavior: smooth;
+  background-color: var(--color-background);
 }
 
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: #F1F6F7;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #315D70;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
 
 @keyframes floating-light {
   0%,
