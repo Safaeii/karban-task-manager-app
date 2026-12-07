@@ -1,21 +1,146 @@
 
-import { FiBell, FiPlus, FiClock } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { FiBell, FiPlus } from "react-icons/fi";
+
+import type { Reminder } from "../types/reminder";
+
+import {
+  getReminders,
+  saveReminders,
+} from "../services/reminderService";
+
+import ReminderCard from "../components/ReminderCard";
+import ReminderModal from "../components/ReminderModal";
+
+const initialReminders: Reminder[] = [
+  {
+    id: 1,
+    title: "بررسی وظایف روزانه",
+    description: "",
+    date: "2026-12-07",
+    time: "09:00",
+    isCompleted: false,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 2,
+    title: "تمرین برنامه‌نویسی",
+    description: "",
+    date: "2026-12-07",
+    time: "16:00",
+    isCompleted: false,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 3,
+    title: "برنامه‌ریزی هفته آینده",
+    description: "",
+    date: "2026-12-08",
+    time: "10:00",
+    isCompleted: false,
+    createdAt: new Date().toISOString(),
+  },
+];
+
+type ReminderFormData = Omit<
+  Reminder,
+  "id" | "createdAt" | "isCompleted"
+>;
 
 function RemindersPage() {
-  const reminders = [
-    { title: "بررسی وظایف روزانه", time: "امروز - ۹:۰۰" },
-    { title: "تمرین برنامه‌نویسی", time: "امروز - ۱۶:۰۰" },
-    { title: "برنامه‌ریزی هفته آینده", time: "فردا - ۱۰:۰۰" },
-  ];
+  const [reminders, setReminders] = useState<Reminder[]>(() => {
+    const savedReminders = getReminders();
+
+    return localStorage.getItem("karban-reminders") !== null
+      ? savedReminders
+      : initialReminders;
+  });
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedReminder, setSelectedReminder] =
+    useState<Reminder | null>(null);
+
+  useEffect(() => {
+    saveReminders(reminders);
+  }, [reminders]);
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedReminder(null);
+  };
+
+  const handleAddReminder = (data: ReminderFormData) => {
+    const newReminder: Reminder = {
+      ...data,
+      id: Date.now(),
+      isCompleted: false,
+      createdAt: new Date().toISOString(),
+    };
+
+    setReminders((prev) => [...prev, newReminder]);
+    closeModal();
+  };
+
+  const handleUpdateReminder = (data: ReminderFormData) => {
+    if (!selectedReminder) return;
+
+    setReminders((prev) =>
+      prev.map((reminder) =>
+        reminder.id === selectedReminder.id
+          ? { ...reminder, ...data }
+          : reminder,
+      ),
+    );
+
+    closeModal();
+  };
+
+  const handleSubmit = (data: ReminderFormData) => {
+    if (selectedReminder) {
+      handleUpdateReminder(data);
+    } else {
+      handleAddReminder(data);
+    }
+  };
+
+  const handleDeleteReminder = (id: number) => {
+    setReminders((prev) =>
+      prev.filter((reminder) => reminder.id !== id),
+    );
+  };
+
+  const handleToggleReminder = (id: number) => {
+    setReminders((prev) =>
+      prev.map((reminder) =>
+        reminder.id === id
+          ? { ...reminder, isCompleted: !reminder.isCompleted }
+          : reminder,
+      ),
+    );
+  };
+
+  const openAddModal = () => {
+    setSelectedReminder(null);
+    setIsModalOpen(true);
+  };
+
+  const openEditModal = (reminder: Reminder) => {
+    setSelectedReminder(reminder);
+    setIsModalOpen(true);
+  };
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#102D3B] p-4 text-white sm:p-6 lg:p-8">
+    <main
+      dir="rtl"
+      className="min-h-screen bg-[#102D3B] p-4 text-white sm:p-6 lg:p-8"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#49D6C8]/10 p-3 text-[#49D6C8]">
               <FiBell size={25} />
             </div>
+
             <div>
               <h1 className="text-2xl font-bold">یادآورها</h1>
               <p className="mt-1 text-sm text-[#A9C0CA]">
@@ -24,31 +149,53 @@ function RemindersPage() {
             </div>
           </div>
 
-          <button className="flex items-center gap-2 rounded-xl bg-[#49D6C8] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70E8DC]">
+          <button
+            onClick={openAddModal}
+            className="flex items-center gap-2 rounded-xl bg-[#49D6C8] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70E8DC]"
+          >
             <FiPlus size={18} />
             یادآور جدید
           </button>
         </div>
 
-        <div className="space-y-3">
-          {reminders.map((reminder, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:bg-white/[0.06]"
-            >
-              <div>
-                <h3 className="font-semibold">{reminder.title}</h3>
-                <p className="mt-2 flex items-center gap-2 text-sm text-[#A9C0CA]">
-                  <FiClock size={15} />
-                  {reminder.time}
-                </p>
-              </div>
+        {reminders.length > 0 ? (
+          <div className="space-y-3">
+            {reminders.map((reminder) => (
+              <ReminderCard
+                key={reminder.id}
+                reminder={reminder}
+                onDelete={handleDeleteReminder}
+                onEdit={openEditModal}
+                onToggle={handleToggleReminder}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-16 text-center">
+            <FiBell
+              className="mx-auto mb-4 text-[#49D6C8]"
+              size={40}
+            />
 
-              <FiBell className="text-[#49D6C8]" size={21} />
-            </div>
-          ))}
-        </div>
+            <h3 className="font-semibold">
+              هنوز یادآوری ثبت نکردی
+            </h3>
+
+            <p className="mt-2 text-sm text-[#A9C0CA]">
+              اولین یادآورت رو اضافه کن تا کاری رو فراموش نکنی.
+            </p>
+          </div>
+        )}
       </div>
+
+      {isModalOpen && (
+        <ReminderModal
+          key={selectedReminder?.id ?? "new-reminder"}
+          reminder={selectedReminder}
+          onClose={closeModal}
+          onSubmit={handleSubmit}
+        />
+      )}
     </main>
   );
 }
