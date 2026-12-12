@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 
 type ReportCardProps = {
@@ -15,22 +14,22 @@ const ReportCard = ({
   icon,
 }: ReportCardProps) => {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] transition hover:border-[#49D6C8]/30">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px] transition hover:border-[var(--color-accent)]/40">
       <div className="mb-5 flex items-center justify-between">
-        <p className="text-sm text-[#A9C0CA]">
+        <p className="text-sm text-[var(--text-secondary)]">
           {title}
         </p>
 
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-xl text-[#49D6C8]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-xl text-[var(--color-accent)]">
           {icon}
         </div>
       </div>
 
-      <h3 className="mb-2 text-3xl font-bold text-white">
+      <h3 className="mb-2 text-3xl font-bold text-[var(--text-primary)]">
         {value}
       </h3>
 
-      <p className="text-xs text-[#829EAA]">
+      <p className="text-xs text-[var(--text-secondary)]">
         {description}
       </p>
     </div>

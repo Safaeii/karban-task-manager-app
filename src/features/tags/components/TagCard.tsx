@@ -1,4 +1,3 @@
-
 import type { Tag } from "../types/tag";
 import { FiEdit2, FiTrash2, FiTag } from "react-icons/fi";
 
@@ -16,7 +15,7 @@ function TagCard({
   onDelete,
 }: TagCardProps) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-white/[0.055] hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
+    <div className="group relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)]/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
 
       {/* نوار رنگی برچسب */}
       <div
@@ -39,11 +38,11 @@ function TagCard({
 
         {/* اطلاعات */}
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-bold text-white">
+          <h3 className="truncate font-bold text-[var(--text-primary)]">
             {tag.name}
           </h3>
 
-          <p className="mt-1 text-sm text-[#91AEBB]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {taskCount.toLocaleString("fa-IR")} وظیفه
           </p>
         </div>
@@ -59,14 +58,14 @@ function TagCard({
       </div>
 
       {/* جداکننده */}
-      <div className="my-5 border-t border-white/[0.08]" />
+      <div className="my-5 border-t border-[var(--border-color)]" />
 
       {/* دکمه‌ها */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => onEdit(tag)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#49D6C8]/15 bg-[#49D6C8]/[0.07] px-3 py-2.5 text-sm font-medium text-[#70D5CB] transition hover:border-[#49D6C8]/30 hover:bg-[#49D6C8]/15"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 px-3 py-2.5 text-sm font-medium text-[var(--color-accent)] transition hover:border-[var(--color-accent)]/40 hover:bg-[var(--color-accent)]/15"
         >
           <FiEdit2 size={16} />
           ویرایش
@@ -75,7 +74,7 @@ function TagCard({
         <button
           type="button"
           onClick={() => onDelete(tag.id)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-400/10 bg-red-400/[0.06] px-3 py-2.5 text-sm font-medium text-red-400 transition hover:border-red-400/25 hover:bg-red-400/15"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-500/15 bg-red-500/[0.06] px-3 py-2.5 text-sm font-medium text-red-500 transition hover:border-red-500/30 hover:bg-red-500/10"
         >
           <FiTrash2 size={16} />
           حذف

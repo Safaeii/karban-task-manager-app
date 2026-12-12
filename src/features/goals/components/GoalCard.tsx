@@ -1,4 +1,3 @@
-
 import {
   FiTarget,
   FiTrendingUp,
@@ -17,19 +16,22 @@ type GoalCardProps = {
 
 function GoalCard({ goal, onDelete, onEdit }: GoalCardProps) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:border-[#49D6C8]/30">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 transition hover:border-[var(--color-accent)]/40">
       <div className="mb-5 flex items-center justify-between">
-        <FiTarget size={22} className="text-[#49D6C8]" />
+        <FiTarget
+          size={22}
+          className="text-[var(--color-accent)]"
+        />
 
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-[#49D6C8]">
+          <span className="text-sm font-semibold text-[var(--color-accent)]">
             {goal.progress}٪
           </span>
 
           <button
             onClick={() => onEdit(goal)}
             title="ویرایش هدف"
-            className="rounded-lg p-2 text-[#A9C0CA] transition hover:bg-white/10 hover:text-[#49D6C8]"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
           >
             <FiEdit2 size={16} />
           </button>
@@ -37,36 +39,38 @@ function GoalCard({ goal, onDelete, onEdit }: GoalCardProps) {
           <button
             onClick={() => onDelete(goal.id)}
             title="حذف هدف"
-            className="rounded-lg p-2 text-[#A9C0CA] transition hover:bg-red-500/10 hover:text-red-400"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-red-500/10 hover:text-red-500"
           >
             <FiTrash2 size={16} />
           </button>
         </div>
       </div>
 
-      <h3 className="font-semibold">{goal.title}</h3>
+      <h3 className="font-semibold text-[var(--text-primary)]">
+        {goal.title}
+      </h3>
 
       {goal.description && (
-        <p className="mt-2 text-sm text-[#A9C0CA]">
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">
           {goal.description}
         </p>
       )}
 
       {goal.deadline && (
-        <p className="mt-3 flex items-center gap-2 text-xs text-[#91AEBB]">
+        <p className="mt-3 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
           <FiCalendar size={14} />
           تاریخ پایان: {goal.deadline}
         </p>
       )}
 
-      <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
+      <div className="mt-5 h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]">
         <div
-          className="h-full rounded-full bg-[#49D6C8] transition-all"
+          className="h-full rounded-full bg-[var(--color-accent)] transition-all"
           style={{ width: `${goal.progress}%` }}
         />
       </div>
 
-      <p className="mt-3 flex items-center gap-2 text-xs text-[#A9C0CA]">
+      <p className="mt-3 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
         <FiTrendingUp />
         میزان پیشرفت هدف
       </p>

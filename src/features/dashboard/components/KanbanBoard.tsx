@@ -15,14 +15,12 @@ import { FiTrash2, FiEdit2, FiInbox } from "react-icons/fi";
 
 import type { Task, TaskStatus } from "../../tasks/types/task";
 
-// ستون‌های کانبان
 const columns: { id: TaskStatus; title: string }[] = [
   { id: "todo", title: "انجام‌نشده" },
   { id: "in-progress", title: "در حال انجام" },
   { id: "done", title: "انجام‌شده" },
 ];
 
-// کارت قابل کشیدن
 function DraggableTaskCard({
   task,
   onDelete,
@@ -48,9 +46,9 @@ function DraggableTaskCard({
   };
 
   const priorityStyles = {
-    high: "border-red-400/20 bg-red-400/10 text-red-300",
-    medium: "border-amber-400/20 bg-amber-400/10 text-amber-300",
-    low: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+    high: "border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-300",
+    medium: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    low: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   };
 
   return (
@@ -59,15 +57,24 @@ function DraggableTaskCard({
       style={style}
       {...listeners}
       {...attributes}
-      className="touch-none cursor-grab rounded-xl border border-white/10 bg-[#183B4B]/65 p-4 shadow-sm backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/30 hover:bg-[#1B4352]/80 hover:shadow-lg active:cursor-grabbing"
+      className="
+        touch-none cursor-grab rounded-xl
+        border border-[var(--border-color)]
+        bg-[var(--surface)]
+        p-4 shadow-sm
+        transition-all duration-300
+        hover:-translate-y-1
+        hover:border-[var(--color-accent)]
+        hover:shadow-lg
+        active:cursor-grabbing
+      "
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="min-w-0 break-words text-sm font-bold leading-6 text-white">
+        <h3 className="min-w-0 break-words text-sm font-bold leading-6 text-[var(--text-primary)]">
           {task.title}
         </h3>
 
         <div className="flex shrink-0 items-center gap-1">
-          {/* ویرایش */}
           <button
             type="button"
             onPointerDown={(event) => event.stopPropagation()}
@@ -75,14 +82,13 @@ function DraggableTaskCard({
               event.stopPropagation();
               onEdit(task);
             }}
-            className="rounded-lg p-2 text-[#70E8DC] transition hover:bg-[#49D6C8]/10"
+            className="rounded-lg p-2 text-[var(--color-accent)] transition hover:bg-[var(--surface-secondary)]"
             aria-label="ویرایش وظیفه"
             title="ویرایش وظیفه"
           >
             <FiEdit2 size={16} />
           </button>
 
-          {/* حذف */}
           <button
             type="button"
             onPointerDown={(event) => event.stopPropagation()}
@@ -90,7 +96,7 @@ function DraggableTaskCard({
               event.stopPropagation();
               onDelete(task.id);
             }}
-            className="rounded-lg p-2 text-red-300 transition hover:bg-red-400/10 hover:text-red-200"
+            className="rounded-lg p-2 text-red-600 transition hover:bg-red-500/10 hover:text-red-700 dark:text-red-300 dark:hover:text-red-200"
             aria-label="حذف وظیفه"
             title="حذف وظیفه"
           >
@@ -99,17 +105,17 @@ function DraggableTaskCard({
         </div>
       </div>
 
-      <p className="mt-2 break-words text-xs leading-6 text-[#B8CCD5]">
+      <p className="mt-2 break-words text-xs leading-6 text-[var(--text-secondary)]">
         {task.description || "بدون توضیحات"}
       </p>
 
-      <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
-        <span className="text-xs text-[#91AEBB]">
+      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-color)] pt-3">
+        <span className="text-xs text-[var(--text-secondary)]">
           اولویت:
         </span>
 
         <span
-          className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+          className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
             priorityStyles[task.priority]
           }`}
         >
@@ -124,7 +130,6 @@ function DraggableTaskCard({
   );
 }
 
-// ستون قابل رها کردن
 function DroppableColumn({
   id,
   title,
@@ -151,14 +156,17 @@ function DroppableColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[320px] min-w-0 rounded-2xl border p-3 backdrop-blur-[3px] transition-all duration-300 sm:p-4 ${
-        isOver
-          ? "border-[#49D6C8]/50 bg-[#49D6C8]/[0.07]"
-          : "border-white/10 bg-white/[0.025]"
-      }`}
+      className={`
+        min-h-[320px] min-w-0 rounded-2xl border p-3
+        backdrop-blur-[3px] transition-all duration-300 sm:p-4
+        ${
+          isOver
+            ? "border-[var(--color-accent)] bg-[var(--surface-secondary)]"
+            : "border-[var(--border-color)] bg-[var(--surface-secondary)]"
+        }
+      `}
     >
-      {/* عنوان ستون */}
-      <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+      <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className="h-2 w-2 shrink-0 rounded-full"
@@ -168,17 +176,16 @@ function DroppableColumn({
             }}
           />
 
-          <h2 className="truncate text-sm font-bold text-white sm:text-base">
+          <h2 className="truncate text-sm font-bold text-[var(--text-primary)] sm:text-base">
             {title}
           </h2>
         </div>
 
-        <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-semibold text-[#B8CCD5]">
+        <span className="rounded-lg border border-[var(--border-color)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
           {tasks.length.toLocaleString("fa-IR")}
         </span>
       </div>
 
-      {/* کارت‌ها */}
       <div className="space-y-3">
         {tasks.map((task) => (
           <DraggableTaskCard
@@ -190,10 +197,10 @@ function DroppableColumn({
         ))}
 
         {tasks.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/10 py-8">
-            <FiInbox className="mb-2 text-2xl text-[#638391]" />
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-color)] py-8">
+            <FiInbox className="mb-2 text-2xl text-[var(--text-secondary)]" />
 
-            <p className="text-xs text-[#91AEBB]">
+            <p className="text-xs text-[var(--text-secondary)]">
               وظیفه‌ای وجود ندارد
             </p>
           </div>
@@ -203,7 +210,6 @@ function DroppableColumn({
   );
 }
 
-// پراپرتی‌های برد کانبان
 interface KanbanBoardProps {
   tasks: Task[];
   onStatusChange: (
@@ -214,7 +220,6 @@ interface KanbanBoardProps {
   onEdit: (task: Task) => void;
 }
 
-// برد اصلی کانبان
 function KanbanBoard({
   tasks,
   onStatusChange,

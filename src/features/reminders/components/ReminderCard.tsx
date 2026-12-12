@@ -1,4 +1,3 @@
-
 import {
   FiBell,
   FiClock,
@@ -25,19 +24,19 @@ function ReminderCard({
 }: ReminderCardProps) {
   return (
     <div
-      className={`rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:bg-white/[0.06] ${
+      className={`rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 transition duration-300 hover:bg-[var(--surface-secondary)] ${
         reminder.isCompleted ? "opacity-60" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <div className="rounded-xl bg-[#49D6C8]/10 p-3 text-[#49D6C8]">
+          <div className="rounded-xl bg-[var(--color-accent)]/10 p-3 text-[var(--color-accent)]">
             <FiBell size={20} />
           </div>
 
           <div className="min-w-0">
             <h3
-              className={`font-semibold ${
+              className={`font-semibold text-[var(--text-primary)] ${
                 reminder.isCompleted ? "line-through" : ""
               }`}
             >
@@ -45,7 +44,7 @@ function ReminderCard({
             </h3>
 
             {reminder.description && (
-              <p className="mt-2 text-sm text-[#A9C0CA]">
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">
                 {reminder.description}
               </p>
             )}
@@ -56,7 +55,7 @@ function ReminderCard({
           <button
             onClick={() => onEdit(reminder)}
             title="ویرایش یادآور"
-            className="rounded-lg p-2 text-[#A9C0CA] transition hover:bg-white/10 hover:text-[#49D6C8]"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
           >
             <FiEdit2 size={16} />
           </button>
@@ -64,7 +63,7 @@ function ReminderCard({
           <button
             onClick={() => onDelete(reminder.id)}
             title="حذف یادآور"
-            className="rounded-lg p-2 text-[#A9C0CA] transition hover:bg-red-500/10 hover:text-red-400"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-red-500/10 hover:text-red-500"
           >
             <FiTrash2 size={16} />
           </button>
@@ -72,7 +71,7 @@ function ReminderCard({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-4 text-xs text-[#A9C0CA]">
+        <div className="flex flex-wrap gap-4 text-xs text-[var(--text-secondary)]">
           <span className="flex items-center gap-2">
             <FiCalendar size={14} />
             {reminder.date}
@@ -88,8 +87,8 @@ function ReminderCard({
           onClick={() => onToggle(reminder.id)}
           className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${
             reminder.isCompleted
-              ? "bg-[#49D6C8]/10 text-[#49D6C8]"
-              : "bg-white/5 text-[#A9C0CA] hover:bg-[#49D6C8]/10 hover:text-[#49D6C8]"
+              ? "bg-[var(--color-accent)]/10 text-[#319D96] dark:text-[#49D6C8]"
+              : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:bg-[var(--color-accent)]/10 hover:text-[#319D96] dark:hover:text-[#49D6C8]"
           }`}
         >
           <FiCheck size={14} />

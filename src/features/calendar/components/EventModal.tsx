@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   FiX,
@@ -68,17 +67,18 @@ function EventForm({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-white/10 bg-[#102D3B]/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#829EAA] focus:border-[#49D6C8]/60";
+    "w-full rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--color-accent)]";
+
+  const labelClass =
+    "mb-2 block text-sm text-[var(--text-primary)]";
 
   return (
     <div
       dir="rtl"
       onClick={onClose}
-      className="w-full max-w-lg rounded-3xl border border-white/10 bg-[#183B4B] p-5 text-white shadow-2xl sm:p-7"
+      className="w-full max-w-lg rounded-3xl border border-[var(--border-color)] bg-[var(--surface)] p-5 text-[var(--text-primary)] shadow-2xl sm:p-7"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -86,7 +86,7 @@ function EventForm({
               {event ? "ویرایش رویداد" : "رویداد جدید"}
             </h2>
 
-            <p className="mt-1 text-xs text-[#A9C0CA]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               جزئیات برنامه خودت رو وارد کن
             </p>
           </div>
@@ -94,7 +94,8 @@ function EventForm({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-white/[0.06] p-2 text-[#A9C0CA] transition hover:bg-white/10 hover:text-white"
+            className="rounded-xl bg-[var(--surface-secondary)] p-2 text-[var(--text-secondary)] transition hover:opacity-75 hover:text-[var(--text-primary)]"
+            aria-label="بستن"
           >
             <FiX size={20} />
           </button>
@@ -103,7 +104,7 @@ function EventForm({
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm text-[#D5E7EC]">
+            <label className={labelClass}>
               عنوان رویداد
             </label>
 
@@ -118,7 +119,7 @@ function EventForm({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-[#D5E7EC]">
+            <label className={labelClass}>
               توضیحات
             </label>
 
@@ -135,8 +136,8 @@ function EventForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 flex items-center gap-2 text-sm text-[#D5E7EC]">
-                <FiCalendar className="text-[#49D6C8]" />
+              <label className={`${labelClass} flex items-center gap-2`}>
+                <FiCalendar className="text-[var(--color-accent)]" />
                 تاریخ
               </label>
 
@@ -151,8 +152,8 @@ function EventForm({
             </div>
 
             <div>
-              <label className="mb-2 flex items-center gap-2 text-sm text-[#D5E7EC]">
-                <FiClock className="text-[#49D6C8]" />
+              <label className={`${labelClass} flex items-center gap-2`}>
+                <FiClock className="text-[var(--color-accent)]" />
                 ساعت
               </label>
 
@@ -167,7 +168,7 @@ function EventForm({
 
           {/* Color */}
           <div>
-            <label className="mb-3 block text-sm text-[#D5E7EC]">
+            <label className="mb-3 block text-sm text-[var(--text-primary)]">
               رنگ رویداد
             </label>
 
@@ -179,7 +180,7 @@ function EventForm({
                   onClick={() => setColor(item)}
                   className={`h-8 w-8 rounded-full transition ${
                     color === item
-                      ? "scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#183B4B]"
+                      ? "scale-110 ring-2 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--surface)]"
                       : "hover:scale-110"
                   }`}
                   style={{ backgroundColor: item }}
@@ -193,7 +194,7 @@ function EventForm({
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-[#49D6C8] py-3 text-sm font-bold text-[#102D3B] transition hover:bg-[#70E8DC]"
+              className="flex-1 rounded-xl bg-[var(--color-accent)] py-3 text-sm font-bold text-[#102D3B] transition hover:opacity-85"
             >
               {event ? "ذخیره تغییرات" : "ثبت رویداد"}
             </button>
@@ -201,7 +202,7 @@ function EventForm({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/10 px-5 py-3 text-sm text-[#A9C0CA] transition hover:bg-white/5"
+              className="rounded-xl border border-[var(--border-color)] px-5 py-3 text-sm text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)]"
             >
               انصراف
             </button>

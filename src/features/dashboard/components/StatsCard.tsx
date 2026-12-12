@@ -7,7 +7,18 @@ type StatsCardProps = {
 
 function StatsCard({ title, value, color }: StatsCardProps) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-4 backdrop-blur-[3px] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.055] sm:p-5">
+    <div
+      className="
+        group relative overflow-hidden rounded-2xl
+        border border-[var(--border-color)]
+        bg-[var(--surface)]
+        p-4 backdrop-blur-[3px]
+        transition-all duration-300
+        hover:-translate-y-1
+        hover:shadow-lg
+        sm:p-5
+      "
+    >
       {/* Accent */}
       <div
         className="absolute right-0 top-0 h-full w-1 opacity-80 transition-opacity group-hover:opacity-100"
@@ -15,7 +26,7 @@ function StatsCard({ title, value, color }: StatsCardProps) {
       />
 
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-[#A9C0CA]">
+        <p className="text-sm font-semibold text-[var(--text-secondary)]">
           {title}
         </p>
 
@@ -35,7 +46,7 @@ function StatsCard({ title, value, color }: StatsCardProps) {
         {value.toLocaleString("fa-IR")}
       </h2>
 
-      <p className="mt-1 text-[11px] text-[#829EAA]">
+      <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
         تعداد وظایف ثبت‌شده
       </p>
     </div>

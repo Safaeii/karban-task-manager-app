@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { FiBell, FiPlus } from "react-icons/fi";
 
@@ -132,18 +131,22 @@ function RemindersPage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#102D3B] p-4 text-white sm:p-6 lg:p-8"
+      className="min-h-screen bg-[var(--app-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 sm:p-6 lg:p-8"
     >
       <div className="mx-auto max-w-7xl">
+        {/* عنوان صفحه */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#49D6C8]/10 p-3 text-[#49D6C8]">
+            <div className="rounded-xl bg-[var(--color-accent)]/10 p-3 text-[var(--color-accent)]">
               <FiBell size={25} />
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold">یادآورها</h1>
-              <p className="mt-1 text-sm text-[#A9C0CA]">
+              <h1 className="text-2xl font-bold text-[var(--text-primary)]">
+                یادآورها
+              </h1>
+
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 هیچ کار مهمی رو فراموش نکن
               </p>
             </div>
@@ -151,13 +154,14 @@ function RemindersPage() {
 
           <button
             onClick={openAddModal}
-            className="flex items-center gap-2 rounded-xl bg-[#49D6C8] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70E8DC]"
+            className="flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:brightness-110"
           >
             <FiPlus size={18} />
             یادآور جدید
           </button>
         </div>
 
+        {/* لیست یادآورها */}
         {reminders.length > 0 ? (
           <div className="space-y-3">
             {reminders.map((reminder) => (
@@ -171,23 +175,24 @@ function RemindersPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-16 text-center">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] px-5 py-16 text-center">
             <FiBell
-              className="mx-auto mb-4 text-[#49D6C8]"
+              className="mx-auto mb-4 text-[var(--color-accent)]"
               size={40}
             />
 
-            <h3 className="font-semibold">
+            <h3 className="font-semibold text-[var(--text-primary)]">
               هنوز یادآوری ثبت نکردی
             </h3>
 
-            <p className="mt-2 text-sm text-[#A9C0CA]">
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               اولین یادآورت رو اضافه کن تا کاری رو فراموش نکنی.
             </p>
           </div>
         )}
       </div>
 
+      {/* فرم یادآور */}
       {isModalOpen && (
         <ReminderModal
           key={selectedReminder?.id ?? "new-reminder"}

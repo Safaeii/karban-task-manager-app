@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import {
   toJalaali,
@@ -125,7 +124,6 @@ function CalendarPage() {
     setCurrentMonth(nextMonth);
     setCurrentYear(nextYear);
 
-    // اگر روز انتخاب‌شده متعلق به ماه جدید نیست، روز اول را انتخاب کن
     setSelectedDate(toDateKey(nextYear, nextMonth, 1));
   };
 
@@ -188,40 +186,42 @@ function CalendarPage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#102D3B] px-4 py-8 text-white sm:px-6 lg:px-10"
+      className="min-h-screen bg-[var(--app-bg)] px-4 py-8 text-[var(--text-primary)] transition-colors duration-300 sm:px-6 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Page Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[#49D6C8]">
+            <div className="mb-2 flex items-center gap-2 text-[var(--color-accent)]">
               <FiCalendar size={19} />
               <span className="text-sm font-medium">
                 برنامه‌ریزی شخصی
               </span>
             </div>
 
-            <h1 className="text-2xl font-bold sm:text-3xl">
+            <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
               تقویم من
             </h1>
 
-            <p className="mt-2 text-sm text-[#91AEBB]">
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               برنامه‌ها و رویدادهای روزانه‌ات را مدیریت کن.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={goToToday}
-              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-[#A9C0CA] transition hover:border-[#49D6C8]/40 hover:text-[#49D6C8]"
+              className="rounded-xl border border-[var(--border-color)] px-4 py-2.5 text-sm text-[var(--text-secondary)] transition hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
             >
               امروز
             </button>
 
             <button
+              type="button"
               onClick={openNewEvent}
-              className="flex items-center gap-2 rounded-xl bg-[#49D6C8] px-4 py-2.5 text-sm font-bold text-[#102D3B] transition hover:bg-[#70E8DC]"
+              className="flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-4 py-2.5 text-sm font-bold text-[#102D3B] transition hover:opacity-85"
             >
               <FiPlus size={17} />
               رویداد جدید
@@ -233,43 +233,45 @@ function CalendarPage() {
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_310px]">
 
           {/* Calendar */}
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:p-6">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-4 transition-colors duration-300 sm:p-6">
 
             {/* Month Navigation */}
             <div className="mb-7 flex items-center justify-between">
               <button
+                type="button"
                 onClick={() => changeMonth(-1)}
                 aria-label="ماه قبل"
-                className="rounded-lg p-2 text-[#91AEBB] transition hover:bg-white/[0.07] hover:text-[#49D6C8]"
+                className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
               >
                 <FiChevronRight size={22} />
               </button>
 
               <div className="text-center">
-                <h2 className="text-lg font-bold">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
                   {jalaaliMonthNames[currentMonth - 1]}
                 </h2>
 
-                <p className="mt-1 text-sm text-[#829EAA]">
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   {currentYear}
                 </p>
               </div>
 
               <button
+                type="button"
                 onClick={() => changeMonth(1)}
                 aria-label="ماه بعد"
-                className="rounded-lg p-2 text-[#91AEBB] transition hover:bg-white/[0.07] hover:text-[#49D6C8]"
+                className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
               >
                 <FiChevronLeft size={22} />
               </button>
             </div>
 
             {/* Week Days */}
-            <div className="mb-3 grid grid-cols-7 border-b border-white/[0.07] pb-3">
+            <div className="mb-3 grid grid-cols-7 border-b border-[var(--border-color)] pb-3">
               {weekDays.map((day) => (
                 <div
                   key={day}
-                  className="py-2 text-center text-[11px] font-medium text-[#829EAA] sm:text-sm"
+                  className="py-2 text-center text-[11px] font-medium text-[var(--text-secondary)] sm:text-sm"
                 >
                   {day}
                 </div>
@@ -297,18 +299,21 @@ function CalendarPage() {
 
                 return (
                   <button
+                    type="button"
                     key={day.dateKey}
                     onClick={() => setSelectedDate(day.dateKey)}
+                    aria-label={`روز ${day.day}`}
+                    aria-pressed={isSelected}
                     className={`
                       relative mx-auto flex aspect-square w-full max-w-[64px]
                       flex-col items-center justify-center rounded-xl
                       transition-all duration-200
                       ${
                         isSelected
-                          ? "bg-[#49D6C8] font-bold text-[#102D3B]"
+                          ? "bg-[var(--color-accent)] font-bold text-[#102D3B]"
                           : isToday
-                            ? "font-bold text-[#49D6C8] hover:bg-[#49D6C8]/10"
-                            : "text-[#D5E7EC] hover:bg-white/[0.07]"
+                            ? "font-bold text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10"
+                            : "text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
                       }
                     `}
                   >
@@ -333,7 +338,7 @@ function CalendarPage() {
                     )}
 
                     {isToday && !isSelected && (
-                      <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-[#49D6C8]" />
+                      <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-[var(--color-accent)]" />
                     )}
                   </button>
                 );
@@ -341,18 +346,18 @@ function CalendarPage() {
             </div>
 
             {/* Legend */}
-            <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-white/[0.07] pt-5">
-              <div className="flex items-center gap-2 text-xs text-[#91AEBB]">
-                <span className="h-2 w-2 rounded-full bg-[#49D6C8]" />
+            <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[var(--border-color)] pt-5">
+              <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
                 امروز
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#91AEBB]">
-                <span className="h-2 w-2 rounded-full bg-[#49D6C8]/30 ring-1 ring-[#49D6C8]" />
+              <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]/30 ring-1 ring-[var(--color-accent)]" />
                 روز انتخاب‌شده
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#91AEBB]">
+              <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <span className="h-2 w-2 rounded-full bg-[#F4B860]" />
                 دارای رویداد
               </div>
@@ -363,53 +368,56 @@ function CalendarPage() {
           <aside className="flex flex-col gap-5">
 
             {/* Selected Date */}
-            <section className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5">
+            <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 transition-colors duration-300">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-[#91AEBB]">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     روز انتخاب‌شده
                   </p>
 
-                  <h3 className="mt-3 text-4xl font-bold text-white">
+                  <h3 className="mt-3 text-4xl font-bold text-[var(--text-primary)]">
                     {selectedParts[2]}
                   </h3>
 
-                  <p className="mt-2 text-sm text-[#49D6C8]">
+                  <p className="mt-2 text-sm text-[var(--color-accent)]">
                     {selectedWeekDay}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#829EAA]">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
                     {jalaaliMonthNames[selectedParts[1] - 1]}{" "}
                     {selectedParts[0]}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#49D6C8]/10 p-3 text-[#49D6C8]">
+                <div className="rounded-xl bg-[var(--color-accent)]/10 p-3 text-[var(--color-accent)]">
                   <FiCalendar size={22} />
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-white/[0.07] pt-4">
+              <div className="mt-5 border-t border-[var(--border-color)] pt-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#91AEBB]">
+                  <span className="text-xs text-[var(--text-secondary)]">
                     تعداد برنامه‌ها
                   </span>
 
-                  <span className="text-sm font-bold text-[#49D6C8]">
-                    {selectedEvents.length} رویداد
+                  <span className="text-sm font-bold text-[var(--color-accent)]">
+                    {selectedEvents.length.toLocaleString("fa-IR")} رویداد
                   </span>
                 </div>
               </div>
             </section>
 
             {/* Events */}
-            <section className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5">
+            <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 transition-colors duration-300">
               <div className="mb-5 flex items-center justify-between">
-                <h3 className="font-semibold">
+                <h3 className="font-semibold text-[var(--text-primary)]">
                   برنامه این روز
                 </h3>
 
-                <FiClock className="text-[#49D6C8]" size={18} />
+                <FiClock
+                  className="text-[var(--color-accent)]"
+                  size={18}
+                />
               </div>
 
               <EventList
@@ -419,8 +427,9 @@ function CalendarPage() {
               />
 
               <button
+                type="button"
                 onClick={openNewEvent}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 py-3 text-sm text-[#91AEBB] transition hover:border-[#49D6C8]/50 hover:text-[#49D6C8]"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-color)] py-3 text-sm text-[var(--text-secondary)] transition hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
               >
                 <FiPlus size={16} />
                 افزودن برنامه

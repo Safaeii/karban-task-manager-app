@@ -1,4 +1,3 @@
-
 import {
   FiCheckCircle,
   FiClock,
@@ -35,19 +34,22 @@ const ReportsPage = () => {
   } = report;
 
   return (
-    <div className="space-y-7 pb-10" dir="rtl">
+    <div
+      className="space-y-7 pb-10 text-[var(--text-primary)] transition-colors duration-300"
+      dir="rtl"
+    >
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2">
-            <FiBarChart2 className="text-xl text-[#49D6C8]" />
+            <FiBarChart2 className="text-xl text-[var(--color-accent)]" />
 
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-2xl font-bold text-[var(--text-primary)]">
               گزارش‌ها
             </h1>
           </div>
 
-          <p className="text-sm text-[#A9C0CA]">
+          <p className="text-sm text-[var(--text-secondary)]">
             عملکرد و میزان پیشرفت فعالیت‌های خود را بررسی کنید.
           </p>
         </div>
@@ -85,27 +87,27 @@ const ReportsPage = () => {
       </div>
 
       {/* Overall Progress */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px]">
+      <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px]">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-bold text-white">
+          <h3 className="font-bold text-[var(--text-primary)]">
             پیشرفت کلی
           </h3>
 
-          <span className="text-lg font-bold text-[#49D6C8]">
+          <span className="text-lg font-bold text-[var(--color-accent)]">
             {summary.completionRate}%
           </span>
         </div>
 
-        <div className="h-3 overflow-hidden rounded-full bg-white/10">
+        <div className="h-3 overflow-hidden rounded-full bg-[var(--surface-secondary)]">
           <div
-            className="h-full rounded-full bg-[#49D6C8] transition-all duration-500"
+            className="h-full rounded-full bg-[var(--color-accent)] transition-all duration-500"
             style={{
               width: `${summary.completionRate}%`,
             }}
           />
         </div>
 
-        <p className="mt-3 text-xs text-[#829EAA]">
+        <p className="mt-3 text-xs text-[var(--text-secondary)]">
           {summary.completedTasks} وظیفه از مجموع{" "}
           {summary.totalTasks} وظیفه انجام شده است.
         </p>
@@ -118,8 +120,8 @@ const ReportsPage = () => {
       />
 
       {/* Priority Reports */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px]">
-        <h3 className="mb-6 text-lg font-bold text-white">
+      <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px]">
+        <h3 className="mb-6 text-lg font-bold text-[var(--text-primary)]">
           وظایف بر اساس اولویت
         </h3>
 
@@ -135,16 +137,16 @@ const ReportsPage = () => {
             return (
               <div key={item.priority}>
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm text-[#A9C0CA]">
+                  <span className="text-sm text-[var(--text-secondary)]">
                     اولویت {item.label}
                   </span>
 
-                  <span className="text-sm font-bold text-white">
+                  <span className="text-sm font-bold text-[var(--text-primary)]">
                     {item.count} وظیفه
                   </span>
                 </div>
 
-                <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${priorityColors[item.priority]}`}
                     style={{
@@ -159,8 +161,8 @@ const ReportsPage = () => {
       </div>
 
       {/* Status Details */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px]">
-        <h3 className="mb-5 text-lg font-bold text-white">
+      <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px]">
+        <h3 className="mb-5 text-lg font-bold text-[var(--text-primary)]">
           جزئیات وضعیت وظایف
         </h3>
 
@@ -168,19 +170,19 @@ const ReportsPage = () => {
           {statusReports.map((item) => (
             <div
               key={item.status}
-              className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.025] p-4"
+              className="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] p-4"
             >
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-[var(--text-primary)]">
                   {item.label}
                 </p>
 
-                <p className="mt-1 text-xs text-[#829EAA]">
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   {item.percentage}% از کل وظایف
                 </p>
               </div>
 
-              <span className="text-lg font-bold text-[#49D6C8]">
+              <span className="text-lg font-bold text-[var(--color-accent)]">
                 {item.count}
               </span>
             </div>

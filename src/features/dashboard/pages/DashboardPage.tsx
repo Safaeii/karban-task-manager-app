@@ -197,9 +197,11 @@ function DashboardPage() {
   }
 
   const totalTasks = tasks.length;
+
   const completedTasks = tasks.filter(
     (task) => task.status === "done"
   ).length;
+
   const inProgressTasks = tasks.filter(
     (task) => task.status === "in-progress"
   ).length;
@@ -207,26 +209,27 @@ function DashboardPage() {
   return (
     <main
       dir="rtl"
-      className="relative min-h-full space-y-6 text-white"
+      className="relative min-h-full space-y-6 text-[var(--text-primary)] transition-colors duration-300"
     >
       {/* Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-5 backdrop-blur-[3px] sm:px-7 sm:py-6">
-        <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]" />
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] px-5 py-5 backdrop-blur-[3px] transition-colors duration-300 sm:px-7 sm:py-6">
+        <div className="absolute right-0 top-0 h-full w-1 bg-[var(--color-accent)]" />
 
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#70E8DC]" />
-              <span className="text-xs font-semibold text-[#70E8DC]">
+              <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
+
+              <span className="text-xs font-semibold text-[var(--color-accent)]">
                 فضای مدیریت کارها
               </span>
             </div>
 
-            <h1 className="text-xl font-black text-white sm:text-2xl">
+            <h1 className="text-xl font-black text-[var(--text-primary)] sm:text-2xl">
               داشبورد مدیریت وظایف
             </h1>
 
-            <p className="mt-2 text-xs leading-6 text-[#A9C0CA] sm:text-sm">
+            <p className="mt-2 text-xs leading-6 text-[var(--text-secondary)] sm:text-sm">
               وظایف خودت رو مدیریت کن و قدم‌به‌قدم پیشرفتت رو ببین.
             </p>
           </div>
@@ -235,7 +238,7 @@ function DashboardPage() {
 
       {/* Error */}
       {error && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/[0.08] p-4 text-sm text-red-300">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600 dark:text-red-300">
           {error}
         </div>
       )}
@@ -280,10 +283,10 @@ function DashboardPage() {
       {/* Kanban Board */}
       <div className="relative">
         {loadingTasks ? (
-          <div className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025]">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#49D6C8]" />
+          <div className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--surface)]">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border-color)] border-t-[var(--color-accent)]" />
 
-            <p className="text-sm text-[#A9C0CA]">
+            <p className="text-sm text-[var(--text-secondary)]">
               در حال دریافت وظایف...
             </p>
           </div>

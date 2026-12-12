@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import { useAuthContext } from "../../auth/hooks/useAuthContext";
@@ -168,24 +167,26 @@ function CategoriesPage() {
   }
 
   return (
-    <main dir="rtl" className="space-y-6 text-white">
-
+    <main
+      dir="rtl"
+      className="space-y-6 text-[var(--text-primary)]"
+    >
       {/* عنوان صفحه */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px] sm:p-6">
-        <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]" />
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px] sm:p-6">
+        <div className="absolute right-0 top-0 h-full w-1 bg-[var(--color-accent)]" />
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-[#70E8DC]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
               <FiLayers size={22} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-white sm:text-2xl">
+              <h1 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
                 دسته‌بندی‌ها
               </h1>
 
-              <p className="mt-1 text-xs text-[#91AEBB] sm:text-sm">
+              <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
                 وظایف خودت رو بر اساس دسته‌بندی مدیریت کن.
               </p>
             </div>
@@ -197,7 +198,7 @@ function CategoriesPage() {
               setEditingCategory(null);
               setShowForm(true);
             }}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:bg-[#70D5CB]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:opacity-85"
           >
             <FiPlus size={18} />
             افزودن دسته‌بندی
@@ -225,26 +226,32 @@ function CategoriesPage() {
 
       {/* جست‌وجو و تعداد دسته‌بندی‌ها */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 backdrop-blur-[3px] transition focus-within:border-[#49D6C8]/40">
-          <FiSearch className="shrink-0 text-[#70E8DC]" size={18} />
+        <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] px-4 py-3 backdrop-blur-[3px] transition focus-within:border-[var(--color-accent)]/50">
+          <FiSearch
+            className="shrink-0 text-[var(--color-accent)]"
+            size={18}
+          />
 
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جست‌وجوی دسته‌بندی..."
-            className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#829EAA]"
+            className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-secondary)]"
           />
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3">
-          <FiFolder className="text-[#70E8DC]" size={17} />
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] px-4 py-3">
+          <FiFolder
+            className="text-[var(--color-accent)]"
+            size={17}
+          />
 
-          <span className="text-xs text-[#A9C0CA]">
+          <span className="text-xs text-[var(--text-secondary)]">
             تعداد دسته‌بندی‌ها:
           </span>
 
-          <span className="text-sm font-bold text-white">
+          <span className="text-sm font-bold text-[var(--text-primary)]">
             {categories.length.toLocaleString("fa-IR")}
           </span>
         </div>
@@ -252,24 +259,24 @@ function CategoriesPage() {
 
       {/* نمایش دسته‌بندی‌ها */}
       {!user?.id || loadedUserId !== user.id || loading ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025] py-14">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#49D6C8]" />
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] py-14">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border-color)] border-t-[var(--color-accent)]" />
 
-          <p className="text-sm text-[#91AEBB]">
+          <p className="text-sm text-[var(--text-secondary)]">
             در حال دریافت دسته‌بندی‌ها...
           </p>
         </div>
       ) : filteredCategories.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.025] py-14">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#49D6C8]/10 text-[#70E8DC]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-color)] bg-[var(--surface)] py-14">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
             <FiFolder size={26} />
           </div>
 
-          <p className="font-bold text-white">
+          <p className="font-bold text-[var(--text-primary)]">
             دسته‌بندی‌ای پیدا نشد
           </p>
 
-          <p className="mt-2 text-sm text-[#829EAA]">
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
             می‌تونی یک دسته‌بندی جدید ایجاد کنی.
           </p>
 
@@ -277,7 +284,7 @@ function CategoriesPage() {
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="mt-4 text-xs font-medium text-[#70E8DC] transition hover:text-white"
+              className="mt-4 text-xs font-medium text-[var(--color-accent)] transition hover:opacity-75"
             >
               پاک کردن جست‌وجو
             </button>
@@ -286,11 +293,11 @@ function CategoriesPage() {
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white">
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
               همه دسته‌بندی‌ها
             </h2>
 
-            <span className="text-xs text-[#829EAA]">
+            <span className="text-xs text-[var(--text-secondary)]">
               {filteredCategories.length.toLocaleString("fa-IR")} نتیجه
             </span>
           </div>

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { FiTarget, FiPlus } from "react-icons/fi";
 
@@ -113,18 +112,22 @@ function GoalsPage() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#102D3B] p-4 text-white sm:p-6 lg:p-8"
+      className="min-h-screen bg-[var(--app-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 sm:p-6 lg:p-8"
     >
       <div className="mx-auto max-w-7xl">
+        {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#49D6C8]/10 p-3 text-[#49D6C8]">
+            <div className="rounded-xl bg-[var(--color-accent)]/10 p-3 text-[var(--color-accent)]">
               <FiTarget size={25} />
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold">اهداف من</h1>
-              <p className="mt-1 text-sm text-[#A9C0CA]">
+              <h1 className="text-2xl font-bold text-[var(--text-primary)]">
+                اهداف من
+              </h1>
+
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 هدف‌گذاری کن و پیشرفتت رو دنبال کن
               </p>
             </div>
@@ -132,13 +135,14 @@ function GoalsPage() {
 
           <button
             onClick={openAddModal}
-            className="flex items-center gap-2 rounded-xl bg-[#49D6C8] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70E8DC]"
+            className="flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:brightness-110"
           >
             <FiPlus size={18} />
             هدف جدید
           </button>
         </div>
 
+        {/* Goals */}
         {goals.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {goals.map((goal) => (
@@ -151,23 +155,24 @@ function GoalsPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-16 text-center">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] px-5 py-16 text-center">
             <FiTarget
-              className="mx-auto mb-4 text-[#49D6C8]"
+              className="mx-auto mb-4 text-[var(--color-accent)]"
               size={40}
             />
 
-            <h3 className="font-semibold">
+            <h3 className="font-semibold text-[var(--text-primary)]">
               هنوز هدفی ثبت نکردی
             </h3>
 
-            <p className="mt-2 text-sm text-[#A9C0CA]">
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               اولین هدفت رو بساز و برای رسیدن بهش قدم بردار.
             </p>
           </div>
         )}
       </div>
 
+      {/* Goal Modal */}
       {isModalOpen && (
         <GoalModal
           key={selectedGoal?.id ?? "new-goal"}

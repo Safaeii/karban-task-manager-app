@@ -1,4 +1,3 @@
-
 import {
   ResponsiveContainer,
   PieChart,
@@ -41,11 +40,23 @@ const ReportChart = ({
     (item) => item.created > 0
   );
 
+  const tooltipStyle = {
+    backgroundColor: "var(--surface)",
+    border: "1px solid var(--border-color)",
+    borderRadius: "12px",
+    color: "var(--text-primary)",
+  };
+
+  const axisTickStyle = {
+    fill: "var(--text-secondary)",
+    fontSize: 11,
+  };
+
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
       {/* Status Chart */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px]">
-        <h3 className="mb-6 text-lg font-bold text-white">
+      <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px]">
+        <h3 className="mb-6 text-lg font-bold text-[var(--text-primary)]">
           وضعیت وظایف
         </h3>
 
@@ -76,18 +87,13 @@ const ReportChart = ({
                     `${value ?? 0} وظیفه`,
                     "تعداد",
                   ]}
-                  contentStyle={{
-                    backgroundColor: "#183B4B",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRadius: "12px",
-                    color: "#fff",
-                  }}
+                  contentStyle={tooltipStyle}
                 />
 
                 <Legend
                   verticalAlign="bottom"
                   formatter={(value) => (
-                    <span className="text-xs text-[#A9C0CA]">
+                    <span className="text-xs text-[var(--text-secondary)]">
                       {value}
                     </span>
                   )}
@@ -96,15 +102,15 @@ const ReportChart = ({
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="flex h-[280px] items-center justify-center text-sm text-[#829EAA]">
+          <div className="flex h-[280px] items-center justify-center text-sm text-[var(--text-secondary)]">
             هنوز وظیفه‌ای ثبت نشده است.
           </div>
         )}
       </div>
 
       {/* Monthly Chart */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-[3px]">
-        <h3 className="mb-6 text-lg font-bold text-white">
+      <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 backdrop-blur-[3px]">
+        <h3 className="mb-6 text-lg font-bold text-[var(--text-primary)]">
           عملکرد شش ماه اخیر
         </h3>
 
@@ -121,42 +127,29 @@ const ReportChart = ({
                 }}
               >
                 <CartesianGrid
-                  stroke="rgba(255,255,255,0.08)"
+                  stroke="var(--border-color)"
                   vertical={false}
                 />
 
                 <XAxis
                   dataKey="month"
-                  tick={{
-                    fill: "#A9C0CA",
-                    fontSize: 11,
-                  }}
+                  tick={axisTickStyle}
                   axisLine={false}
                   tickLine={false}
                 />
 
                 <YAxis
                   allowDecimals={false}
-                  tick={{
-                    fill: "#A9C0CA",
-                    fontSize: 11,
-                  }}
+                  tick={axisTickStyle}
                   axisLine={false}
                   tickLine={false}
                 />
 
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#183B4B",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRadius: "12px",
-                    color: "#fff",
-                  }}
-                />
+                <Tooltip contentStyle={tooltipStyle} />
 
                 <Legend
                   formatter={(value) => (
-                    <span className="text-xs text-[#A9C0CA]">
+                    <span className="text-xs text-[var(--text-secondary)]">
                       {value === "created"
                         ? "وظایف ثبت‌شده"
                         : "وظایف انجام‌شده"}
@@ -181,7 +174,7 @@ const ReportChart = ({
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="flex h-[280px] items-center justify-center text-sm text-[#829EAA]">
+          <div className="flex h-[280px] items-center justify-center text-sm text-[var(--text-secondary)]">
             اطلاعاتی برای نمایش وجود ندارد.
           </div>
         )}

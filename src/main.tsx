@@ -11,6 +11,15 @@ import "./index.css";
 import router from "./app/router/router";
 import { AuthProvider } from "./features/auth/context/AuthProvider";
 
+// Apply saved theme before rendering the application.
+const savedTheme = localStorage.getItem("karban-theme");
+const initialTheme = savedTheme === "light" ? "light" : "dark";
+
+document.documentElement.classList.toggle(
+  "dark",
+  initialTheme === "dark"
+);
+
 const initParticles = async (engine: Engine): Promise<void> => {
   await loadSlim(engine);
 };

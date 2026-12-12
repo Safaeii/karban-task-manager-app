@@ -1,20 +1,32 @@
 
 @import "tailwindcss";
 
+/* ==============================
+   Light Theme
+================================ */
 :root {
-  --color-background: #102D3B;
+  color-scheme: light;
+
+  --color-background: #F1F5F9;
   --color-primary: #315D70;
   --color-secondary: #DCEBED;
-  --color-accent: #49A6A0;
+  --color-accent: #319D96;
   --color-card: #FFFFFF;
   --color-text: #263D4D;
-  --color-muted: #8296A1;
-  --color-border: #E1EAED;
-  --color-sidebar: #203B50;
+  --color-muted: #647987;
+  --color-border: #DCE5EB;
+  --color-sidebar: #FFFFFF;
+
+  --app-bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-secondary: #E8F0F4;
+  --text-primary: #263D4D;
+  --text-secondary: #647987;
+  --border-color: #DCE5EB;
 
   font-family: "Vazirmatn", Tahoma, sans-serif;
-  color: #F1F6F7;
-  background-color: var(--color-background);
+  color: var(--text-primary);
+  background-color: var(--app-bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -22,6 +34,33 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ==============================
+   Dark Theme
+================================ */
+:root.dark {
+  color-scheme: dark;
+
+  --color-background: #102D3B;
+  --color-primary: #315D70;
+  --color-secondary: #DCEBED;
+  --color-accent: #49D6C8;
+  --color-card: #183B4B;
+  --color-text: #F1F6F7;
+  --color-muted: #A9C0CA;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-sidebar: #203B50;
+
+  --app-bg: #102D3B;
+  --surface: #183B4B;
+  --surface-secondary: #203B50;
+  --text-primary: #F1F6F7;
+  --text-secondary: #A9C0CA;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==============================
+   Base
+================================ */
 * {
   box-sizing: border-box;
 }
@@ -29,20 +68,23 @@
 html {
   direction: rtl;
   scroll-behavior: smooth;
-  background-color: var(--color-background);
+  background-color: var(--app-bg);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--color-background);
-  color: #F1F6F7;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 #root {
   min-height: 100vh;
-  background-color: var(--color-background);
+  background-color: var(--app-bg);
 }
 
 button,
@@ -71,7 +113,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #315D70;
+  background: var(--color-primary);
   border-radius: 20px;
 }
 
@@ -79,6 +121,50 @@ button {
   background: var(--color-accent);
 }
 
+/* ==============================
+   Light Theme Compatibility
+   For existing Tailwind classes
+================================ */
+:root:not(.dark) [class~="bg-white"] {
+  background-color: var(--surface);
+}
+
+:root:not(.dark) [class~="text-white"] {
+  color: var(--text-primary);
+}
+
+:root:not(.dark) [class~="border-white"] {
+  border-color: var(--border-color);
+}
+
+:root:not(.dark) [class~="bg-[#102D3B]"],
+:root:not(.dark) [class~="bg-[#183B4B]"],
+:root:not(.dark) [class~="bg-[#173B4B]"],
+:root:not(.dark) [class~="bg-[#1B4352]"],
+:root:not(.dark) [class~="bg-[#203B50]"] {
+  background-color: var(--surface-secondary);
+}
+
+:root:not(.dark) [class~="text-[#102D3B]"] {
+  color: var(--text-primary);
+}
+
+:root:not(.dark) [class~="text-[#A9C0CA]"],
+:root:not(.dark) [class~="text-[#91AEBB]"],
+:root:not(.dark) [class~="text-[#829EAA]"],
+:root:not(.dark) [class~="text-[#B8CCD5]"],
+:root:not(.dark) [class~="text-[#D5E7EC]"],
+:root:not(.dark) [class~="text-[#D5E2E8]"] {
+  color: var(--text-secondary);
+}
+
+:root:not(.dark) [class~="border-[#49D6C8]"] {
+  border-color: #319D96;
+}
+
+/* ==============================
+   Animations
+================================ */
 @keyframes floating-light {
   0%,
   100% {

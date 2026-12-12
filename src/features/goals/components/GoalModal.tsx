@@ -1,4 +1,3 @@
-
 import { useState, type FormEvent } from "react";
 import { FiX } from "react-icons/fi";
 
@@ -11,6 +10,12 @@ type GoalModalProps = {
   onClose: () => void;
   onSubmit: (data: GoalFormData) => void;
 };
+
+const fieldClass =
+  "w-full rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-secondary)] focus:border-[var(--color-accent)] transition";
+
+const labelClass =
+  "mb-2 block text-sm font-medium text-[var(--text-primary)]";
 
 function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
   const [title, setTitle] = useState(goal?.title ?? "");
@@ -41,7 +46,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
       <div
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#183B4B] p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-6 text-[var(--text-primary)] shadow-2xl"
       >
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -49,7 +54,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
               {goal ? "ویرایش هدف" : "ایجاد هدف جدید"}
             </h2>
 
-            <p className="mt-1 text-sm text-[#A9C0CA]">
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               اطلاعات هدف خودت رو وارد کن
             </p>
           </div>
@@ -57,7 +62,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#A9C0CA] transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"
           >
             <FiX size={20} />
           </button>
@@ -65,7 +70,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-2 block text-sm text-[#D5E2E8]">
+            <label className={labelClass}>
               عنوان هدف
             </label>
 
@@ -74,12 +79,12 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="مثلاً یادگیری React"
-              className="w-full rounded-xl border border-white/10 bg-[#102D3B] px-4 py-3 text-sm text-white outline-none placeholder:text-[#829EAA] focus:border-[#49D6C8]"
+              className={fieldClass}
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-[#D5E2E8]">
+            <label className={labelClass}>
               توضیحات
             </label>
 
@@ -88,12 +93,12 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="توضیح کوتاهی درباره هدفت..."
-              className="w-full resize-none rounded-xl border border-white/10 bg-[#102D3B] px-4 py-3 text-sm text-white outline-none placeholder:text-[#829EAA] focus:border-[#49D6C8]"
+              className={`${fieldClass} resize-none`}
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-[#D5E2E8]">
+            <label className={labelClass}>
               تاریخ پایان
             </label>
 
@@ -101,15 +106,17 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#102D3B] px-4 py-3 text-sm text-white outline-none focus:border-[#49D6C8]"
+              className={fieldClass}
             />
           </div>
 
           {goal && (
             <div>
-              <label className="mb-2 flex justify-between text-sm text-[#D5E2E8]">
+              <label className="mb-2 flex justify-between text-sm font-medium text-[var(--text-primary)]">
                 <span>درصد پیشرفت</span>
-                <span className="text-[#49D6C8]">{progress}٪</span>
+                <span className="text-[var(--color-accent)]">
+                  {progress}٪
+                </span>
               </label>
 
               <input
@@ -118,7 +125,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
                 max={100}
                 value={progress}
                 onChange={(e) => setProgress(Number(e.target.value))}
-                className="w-full accent-[#49D6C8]"
+                className="w-full accent-[var(--color-accent)]"
               />
             </div>
           )}
@@ -126,7 +133,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-[#49D6C8] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:bg-[#70E8DC]"
+              className="flex-1 rounded-xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-[#102D3B] transition hover:brightness-110"
             >
               {goal ? "ذخیره تغییرات" : "ثبت هدف"}
             </button>
@@ -134,7 +141,7 @@ function GoalModal({ goal, onClose, onSubmit }: GoalModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/10 px-4 py-3 text-sm text-[#A9C0CA] transition hover:bg-white/5"
+              className="rounded-xl border border-[var(--border-color)] px-4 py-3 text-sm text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)]"
             >
               انصراف
             </button>

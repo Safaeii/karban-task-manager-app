@@ -39,13 +39,14 @@ function TasksTrendChart({ tasks }: { tasks: Task[] }) {
   }
 
   return (
-    <section className="w-full rounded-2xl border border-white/10 bg-white/[0.035] p-4 backdrop-blur-[3px] sm:p-5">
+    <section className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-4 backdrop-blur-[3px] transition-colors duration-300 sm:p-5">
       {/* عنوان نمودار */}
       <div className="mb-5">
-        <h3 className="text-sm font-bold text-white sm:text-base">
+        <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
           روند ثبت وظایف
         </h3>
-        <p className="mt-1 text-xs text-[#829EAA]">
+
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           تعداد وظایف ثبت‌شده در هفت روز اخیر
         </p>
       </div>
@@ -57,13 +58,16 @@ function TasksTrendChart({ tasks }: { tasks: Task[] }) {
         >
           <CartesianGrid
             strokeDasharray="3 5"
-            stroke="rgba(255,255,255,0.09)"
+            stroke="var(--border-color)"
             vertical={false}
           />
 
           <XAxis
             dataKey="day"
-            tick={{ fill: "#91AEBB", fontSize: 11 }}
+            tick={{
+              fill: "var(--text-secondary)",
+              fontSize: 11,
+            }}
             axisLine={false}
             tickLine={false}
             dy={10}
@@ -71,7 +75,10 @@ function TasksTrendChart({ tasks }: { tasks: Task[] }) {
 
           <YAxis
             allowDecimals={false}
-            tick={{ fill: "#91AEBB", fontSize: 11 }}
+            tick={{
+              fill: "var(--text-secondary)",
+              fontSize: 11,
+            }}
             axisLine={false}
             tickLine={false}
             dx={-5}
@@ -79,22 +86,22 @@ function TasksTrendChart({ tasks }: { tasks: Task[] }) {
 
           <Tooltip
             contentStyle={{
-              backgroundColor: "#183B4B",
-              border: "1px solid rgba(112,232,220,0.2)",
+              backgroundColor: "var(--surface)",
+              border: "1px solid var(--border-color)",
               borderRadius: "12px",
-              color: "#FFFFFF",
-              boxShadow: "0 8px 25px rgba(0,0,0,0.2)",
+              color: "var(--text-primary)",
+              boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
               fontSize: "12px",
             }}
             labelStyle={{
-              color: "#70E8DC",
+              color: "var(--color-accent)",
               marginBottom: "5px",
             }}
             itemStyle={{
-              color: "#FFFFFF",
+              color: "var(--text-primary)",
             }}
             cursor={{
-              stroke: "rgba(112,232,220,0.25)",
+              stroke: "var(--color-accent)",
               strokeDasharray: "4 4",
             }}
           />
@@ -108,13 +115,13 @@ function TasksTrendChart({ tasks }: { tasks: Task[] }) {
             dot={{
               r: 4,
               fill: "#49D6C8",
-              stroke: "#102D3B",
+              stroke: "var(--app-bg)",
               strokeWidth: 2,
             }}
             activeDot={{
               r: 7,
               fill: "#70E8DC",
-              stroke: "#FFFFFF",
+              stroke: "var(--surface)",
               strokeWidth: 2,
             }}
           />

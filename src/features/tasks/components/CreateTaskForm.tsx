@@ -42,9 +42,7 @@ function CreateTaskForm({
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!title.trim()) {
-      return;
-    }
+    if (!title.trim()) return;
 
     onSubmit({
       title: title.trim(),
@@ -55,32 +53,32 @@ function CreateTaskForm({
   }
 
   const fieldClass =
-    "w-full rounded-xl border border-white/10 bg-[#102D3B]/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#6F8C99] focus:border-[#49D6C8]/50 focus:ring-2 focus:ring-[#49D6C8]/10";
+    "w-full rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/10";
 
   const labelClass =
-    "mb-2 block text-sm font-medium text-[#B8CCD5]";
+    "mb-2 block text-sm font-semibold text-[var(--text-primary)]";
 
   return (
     <form
       onSubmit={handleSubmit}
       dir="rtl"
-      className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-sm backdrop-blur-[3px] sm:p-6"
+      className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-5 shadow-sm backdrop-blur-[3px] transition-colors duration-300 sm:p-6"
     >
       {/* نوار تزئینی */}
-      <div className="absolute right-0 top-0 h-full w-1 bg-[#49D6C8]/70" />
+      <div className="absolute right-0 top-0 h-full w-1 bg-[var(--color-accent)]" />
 
       {/* عنوان فرم */}
       <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#49D6C8]/20 bg-[#49D6C8]/10 text-[#70E8DC]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
           {initialTask ? <FiSave size={19} /> : <FiPlus size={20} />}
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             {initialTask ? "ویرایش وظیفه" : "افزودن وظیفه جدید"}
           </h2>
 
-          <p className="mt-1 text-xs text-[#829EAA]">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             {initialTask
               ? "اطلاعات وظیفه را ویرایش کنید"
               : "وظیفه جدیدت را به برنامه اضافه کن"}
@@ -134,9 +132,9 @@ function CreateTaskForm({
               }
               className={fieldClass}
             >
-              <option className="bg-[#183B4B]" value="low">کم</option>
-              <option className="bg-[#183B4B]" value="medium">متوسط</option>
-              <option className="bg-[#183B4B]" value="high">زیاد</option>
+              <option value="low">کم</option>
+              <option value="medium">متوسط</option>
+              <option value="high">زیاد</option>
             </select>
           </div>
 
@@ -150,13 +148,12 @@ function CreateTaskForm({
               onChange={(e) => setCategoryId(e.target.value)}
               className={fieldClass}
             >
-              <option className="bg-[#183B4B]" value="">
+              <option value="">
                 بدون دسته‌بندی
               </option>
 
               {categories.map((category) => (
                 <option
-                  className="bg-[#183B4B]"
                   key={category.id}
                   value={category.id}
                 >
@@ -168,11 +165,11 @@ function CreateTaskForm({
         </div>
 
         {/* دکمه‌ها */}
-        <div className="flex flex-wrap gap-3 border-t border-white/[0.08] pt-5">
+        <div className="flex flex-wrap gap-3 border-t border-[var(--border-color)] pt-5">
           <button
             type="submit"
             disabled={!title.trim()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#49AFA8] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:bg-[#70D5CB] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 py-3 text-sm font-bold text-[#102D3B] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             {initialTask ? <FiSave size={17} /> : <FiPlus size={18} />}
             {initialTask ? "ذخیره تغییرات" : "افزودن وظیفه"}
@@ -182,7 +179,7 @@ function CreateTaskForm({
             <button
               type="button"
               onClick={onCancel}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-[#B8CCD5] transition hover:border-white/20 hover:bg-white/[0.07] sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--surface-secondary)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:opacity-80 sm:w-auto"
             >
               <FiX size={17} />
               انصراف
