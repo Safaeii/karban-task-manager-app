@@ -12,22 +12,22 @@ Karban helps users organize their daily activities, manage tasks, track goals, s
 ## 📸 Screenshots
 
 ### صفحه اصلی
-![صفحه اصلی](public/images/landing.png)
+![صفحه اصلی](public/images/Screenshots/landing.png)
 
 ### داشبورد
-![داشبورد](public/images/dashboard.png)
+![داشبورد](public/images//Screenshots/dashboard.png)
 
 ### مدیریت وظایف
-![مدیریت وظایف](public/images/tasks.png)
+![مدیریت وظایف](public/images//Screenshots/tasks.png)
 
 ### تقویم
-![تقویم](public/images/calendar.png)
+![تقویم](public/images//Screenshots/calendar.png)
 
 ### اهداف
-![اهداف](public/images/goals.png)
+![اهداف](public/images//Screenshots/goals.png)
 
 ### تصویر روز
-![تصویر روز](public/images/daily-image.png)
+![تصویر روز](public/images//Screenshots/daily-image.png)
 ## ✨ Features
 
 ### Task Management
