@@ -157,13 +157,13 @@ function LandingPage() {
           className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
         >
           {/* Hero Content */}
-          <div className="mx-auto w-full max-w-5xl rounded-2xl border border-white/10 bg-transparent px-4 py-8 text-center shadow-xl backdrop-blur-0 sm:px-8 sm:py-10 lg:px-12">
+          <div className="mx-auto w-full max-w-5xl rounded-2xl border border-[var(--border-color)] bg-white/10 px-4 py-8 text-center shadow-none backdrop-blur-[2px] transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:backdrop-blur-0 sm:px-8 sm:py-10 lg:px-12">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-[var(--color-accent)] shadow-sm">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-[var(--color-accent)] shadow-none dark:bg-white/[0.03]">
                 <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
                 مدیریت هوشمند کارها
               </span>
@@ -191,7 +191,7 @@ function LandingPage() {
 
                 <Link
                   to="/login"
-                  className="rounded-xl border border-[var(--color-accent)]/40 bg-transparent px-8 py-3.5 font-bold text-[var(--text-primary)] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5"
+                  className="rounded-xl border border-[var(--color-accent)]/40 bg-white/10 px-8 py-3.5 font-bold text-[var(--text-primary)] shadow-none transition duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 dark:bg-white/[0.03]"
                 >
                   ورود به حساب
                 </Link>
@@ -232,7 +232,7 @@ function LandingPage() {
         {/* Features Section */}
         <section
           id="features"
-          className="relative mx-auto mt-10 mb-10 w-full max-w-5xl rounded-3xl border border-white/10 bg-transparent px-4 py-14 shadow-none backdrop-blur-0 sm:mt-12 sm:px-8 sm:py-20 lg:px-10"
+          className="relative mx-auto mt-10 mb-10 w-full max-w-5xl rounded-3xl border border-[var(--border-color)] bg-white/10 px-4 py-14 shadow-none backdrop-blur-[2px] transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:backdrop-blur-0 sm:mt-12 sm:px-8 sm:py-20 lg:px-10"
         >
           <Features />
         </section>
