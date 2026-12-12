@@ -6,6 +6,14 @@ import type {
 
 const API_URL = "https://commons.wikimedia.org/w/api.php";
 
+const searchTerms = [
+  "nature landscape forest mountain waterfall ocean",
+  "architecture buildings bridges historic architecture",
+  "animals wildlife birds mammals",
+  "space galaxy nebula planets astronomy",
+  "art painting sculpture artwork",
+];
+
 function cleanText(value?: string): string {
   if (!value) return "";
 
@@ -19,18 +27,21 @@ function cleanText(value?: string): string {
     .trim();
 }
 
-export async function fetchDailyImages(): Promise<DailyImage[]> {
+async function fetchImagesByCategory(
+  searchTerm: string
+): Promise<DailyImage[]> {
   const params = new URLSearchParams({
     action: "query",
     generator: "search",
-    gsrsearch: "landscape nature",
+    gsrsearch: searchTerm,
     gsrnamespace: "6",
-    gsrlimit: "30",
+    gsrlimit: "15",
     prop: "imageinfo",
     iiprop: "url|extmetadata",
     iiurlwidth: "1600",
     iiextmetadatalanguage: "en",
-    iiextmetadatafilter: "Artist|LicenseShortName|ImageDescription",
+    iiextmetadatafilter:
+      "Artist|LicenseShortName|ImageDescription",
     format: "json",
     origin: "*",
   });
@@ -45,24 +56,49 @@ export async function fetchDailyImages(): Promise<DailyImage[]> {
 
   const pages = Object.values(data.query?.pages ?? {});
 
-  const images = pages
+  return pages
     .map((page): DailyImage | null => {
       const info = page.imageinfo?.[0];
-
       const imageUrl = info?.thumburl || info?.url;
 
       if (!imageUrl) return null;
 
       return {
-        title: page.title.replace(/^File:/, "").replace(/_/g, " "),
+        title: page.title
+          .replace(/^File:/, "")
+          .replace(/_/g, " "),
         imageUrl,
         pageUrl: info.descriptionurl || "",
         artist: cleanText(info.extmetadata?.Artist?.value),
-        license: cleanText(info.extmetadata?.LicenseShortName?.value),
-        description: cleanText(info.extmetadata?.ImageDescription?.value),
+        license: cleanText(
+          info.extmetadata?.LicenseShortName?.value
+        ),
+        description: cleanText(
+          info.extmetadata?.ImageDescription?.value
+        ),
       };
     })
     .filter((image): image is DailyImage => image !== null);
+}
+
+export async function fetchDailyImages(): Promise<DailyImage[]> {
+  const results = await Promise.all(
+    searchTerms.map((term) =>
+      fetchImagesByCategory(term).catch(() => [])
+    )
+  );
+
+  const uniqueImages = new Map<string, DailyImage>();
+
+  results.flat().forEach((image) => {
+    const id = image.pageUrl || image.imageUrl;
+
+    if (!uniqueImages.has(id)) {
+      uniqueImages.set(id, image);
+    }
+  });
+
+  const images = Array.from(uniqueImages.values());
 
   if (images.length === 0) {
     throw new Error("تصویری پیدا نشد");

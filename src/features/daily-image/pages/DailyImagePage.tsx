@@ -1,9 +1,28 @@
 
-import { FiAlertCircle, FiImage, FiRefreshCw } from "react-icons/fi";
+import { useState } from "react";
+import {
+  FiAlertCircle,
+  FiImage,
+  FiRefreshCw,
+} from "react-icons/fi";
 
 import DailyImageSlider from "../components/DailyImageSlider";
-import { useDailyImages } from "../hooks/useDailyImages";
 import CommentsSection from "../components/CommentsSection";
+import FavoriteButton from "../components/FavoriteButton";
+import ImageRating from "../components/ImageRating";
+import ImageGallery from "../components/ImageGallery";
+import ImageViewer from "../components/ImageViewer";
+import ShareImage from "../components/ShareImage";
+
+import { useDailyImages } from "../hooks/useDailyImages";
+import { useImageFavorites } from "../hooks/useImageFavorites";
+import type { DailyImage } from "../types/dailyImage";
+import type { ImageCategory } from "../types/imageFeatures";
+
+function getImageId(image: DailyImage) {
+  return image.pageUrl || image.imageUrl;
+}
+
 function DailyImagePage() {
   const {
     images,
@@ -17,6 +36,46 @@ function DailyImagePage() {
     previousImage,
     selectImage,
   } = useDailyImages();
+
+  const {
+    favorites,
+    ratings,
+    toggleFavorite,
+    rateImage,
+    isFavorite,
+    getRating,
+  } = useImageFavorites();
+
+  const [selectedCategory, setSelectedCategory] = useState<
+    ImageCategory | "all" | "favorites"
+  >("all");
+
+  const [viewerImage, setViewerImage] = useState<DailyImage | null>(null);
+
+  const openViewer = (image: DailyImage) => {
+    setViewerImage(image);
+  };
+
+  const closeViewer = () => {
+    setViewerImage(null);
+  };
+
+  const moveViewer = (direction: "next" | "previous") => {
+    if (!viewerImage || images.length === 0) return;
+
+    const currentViewerIndex = images.findIndex(
+      (image) => getImageId(image) === getImageId(viewerImage)
+    );
+
+    if (currentViewerIndex === -1) return;
+
+    const nextIndex =
+      direction === "next"
+        ? (currentViewerIndex + 1) % images.length
+        : (currentViewerIndex - 1 + images.length) % images.length;
+
+    setViewerImage(images[nextIndex]);
+  };
 
   return (
     <main
@@ -50,6 +109,7 @@ function DailyImagePage() {
           <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 rounded-3xl border border-[var(--border-color)] bg-[var(--surface)] px-5 text-center">
             <FiAlertCircle size={42} className="text-[var(--color-accent)]" />
             <p className="font-semibold">{error}</p>
+
             <button
               type="button"
               onClick={() => window.location.reload()}
@@ -59,27 +119,68 @@ function DailyImagePage() {
               تلاش مجدد
             </button>
           </div>
-        ) : (
-          <DailyImageSlider
-            images={images}
-            activeIndex={activeIndex}
-            currentImage={currentImage}
-            isPaused={isPaused}
-            onPrevious={previousImage}
-            onNext={nextImage}
-            onSelect={selectImage}
-            onTogglePause={() => setIsPaused((previous) => !previous)}
-            onPause={() => setIsPaused(true)}
-            onResume={() => setIsPaused(false)}
-          />
-        )}
+        ) : currentImage ? (
+          <>
+            <DailyImageSlider
+              images={images}
+              activeIndex={activeIndex}
+              currentImage={currentImage}
+              isPaused={isPaused}
+              onPrevious={previousImage}
+              onNext={nextImage}
+              onSelect={selectImage}
+              onTogglePause={() => setIsPaused((previous) => !previous)}
+              onPause={() => setIsPaused(true)}
+              onResume={() => setIsPaused(false)}
+            />
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] p-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <FavoriteButton
+                  isFavorite={isFavorite(getImageId(currentImage))}
+                  onClick={() => toggleFavorite(getImageId(currentImage))}
+                />
+
+                <ShareImage image={currentImage} />
+              </div>
+
+              <ImageRating
+                rating={getRating(getImageId(currentImage))}
+                onRate={(rating) =>
+                  rateImage(getImageId(currentImage), rating)
+                }
+              />
+            </div>
+
+            <ImageGallery
+              images={images}
+              favorites={favorites}
+              ratings={ratings}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              onToggleFavorite={toggleFavorite}
+              onRate={rateImage}
+              onSelectImage={openViewer}
+            />
+
+            <CommentsSection />
+          </>
+        ) : null}
 
         <p className="mt-7 text-center text-xs leading-7 text-[var(--text-secondary)]">
           تصاویر از Wikimedia Commons دریافت می‌شوند. مجوز و اطلاعات هر
           تصویر در صفحه منبع آن قابل مشاهده است.
         </p>
       </div>
-      <CommentsSection />
+
+      {viewerImage && (
+        <ImageViewer
+          image={viewerImage}
+          onClose={closeViewer}
+          onPrevious={() => moveViewer("previous")}
+          onNext={() => moveViewer("next")}
+        />
+      )}
     </main>
   );
 }
