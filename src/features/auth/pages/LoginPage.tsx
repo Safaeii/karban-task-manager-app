@@ -1,3 +1,4 @@
+
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -62,7 +63,7 @@ function LoginPage() {
 
       particles: {
         number: {
-          value: 200,
+          value: 400,
           density: {
             enable: true,
           },
@@ -116,13 +117,10 @@ function LoginPage() {
   return (
     <main
       dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)] px-4 py-12 text-[var(--text-primary)] transition-colors duration-300"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)] px-4 py-12 text-[var(--text-primary)] transition-colors duration-300"
     >
-      {/* Background */}
-      <div className="absolute inset-0 z-0 bg-transparent" />
-
-      {/* Particles */}
-      <div className="pointer-events-auto absolute inset-0 z-[1]">
+      {/* Particles Background */}
+      <div className="pointer-events-auto absolute inset-0 z-0">
         <Particles
           id="login-particles"
           options={particlesOptions}
@@ -130,26 +128,28 @@ function LoginPage() {
         />
       </div>
 
-      {/* Login Card */}
+      {/* Login Content */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         className="relative z-10 w-full max-w-[440px]"
       >
-        <div className="rounded-[30px] border border-[var(--border-color)] bg-transparent p-7 shadow-[0_25px_80px_rgba(0,0,0,0.12)] backdrop-blur-0 sm:p-10">
+        {/* Main Card */}
+        <div className="rounded-[30px] border border-[var(--border-color)] bg-white/10 p-7 shadow-none backdrop-blur-[2px] transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:backdrop-blur-0 sm:p-10">
+
           {/* Logo */}
           <div className="mb-9 flex flex-col items-center">
             <motion.div
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-[var(--color-accent)]/30 bg-transparent text-[var(--color-accent)]"
+              className="mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-[var(--color-accent)]/30 bg-white/10 text-[var(--color-accent)] transition-colors duration-300 dark:bg-white/[0.03]"
             >
               <FiLogIn size={32} />
             </motion.div>
 
-            <span className="mb-4 rounded-full border border-[var(--color-accent)]/30 bg-transparent px-4 py-2 text-xs font-bold text-[var(--color-accent)]">
+            <span className="mb-4 rounded-full border border-[var(--color-accent)]/30 bg-white/10 px-4 py-2 text-xs font-bold text-[var(--color-accent)] dark:bg-white/[0.03]">
               به فضای کاری خودت خوش اومدی
             </span>
 
@@ -165,7 +165,7 @@ function LoginPage() {
           </div>
 
           {/* Benefits */}
-          <div className="mb-8 space-y-4 rounded-2xl border border-[var(--border-color)] bg-transparent p-5">
+          <div className="mb-8 space-y-4 rounded-2xl border border-[var(--border-color)] bg-white/10 p-5 transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03]">
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon;
 
@@ -180,7 +180,7 @@ function LoginPage() {
                   }}
                   className="flex items-center gap-3 text-sm text-[var(--text-primary)]"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-accent)]/20 bg-transparent text-[var(--color-accent)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-accent)]/20 bg-white/10 text-[var(--color-accent)] dark:bg-white/[0.03]">
                     <Icon size={18} />
                   </div>
 

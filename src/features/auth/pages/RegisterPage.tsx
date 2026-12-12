@@ -1,3 +1,4 @@
+
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -94,13 +95,10 @@ function RegisterPage() {
   return (
     <main
       dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)] px-4 py-10 text-[var(--text-primary)] transition-colors duration-300"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)] px-4 py-10 text-[var(--text-primary)] transition-colors duration-300"
     >
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-transparent" />
-
-      {/* Particles */}
-      <div className="pointer-events-none absolute inset-0 z-[1]">
+      {/* Particles Background */}
+      <div className="pointer-events-auto absolute inset-0 z-0">
         <Particles
           id="register-particles"
           options={particlesOptions}
@@ -108,26 +106,28 @@ function RegisterPage() {
         />
       </div>
 
-      {/* Register Card */}
+      {/* Register Content */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="relative z-10 w-full max-w-lg"
       >
-        <div className="rounded-[28px] border border-[var(--border-color)] bg-transparent p-6 shadow-[0_25px_80px_rgba(0,0,0,0.12)] backdrop-blur-0 sm:p-9">
+        {/* Main Card */}
+        <div className="rounded-[28px] border border-[var(--border-color)] bg-white/10 p-6 shadow-none backdrop-blur-[2px] transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:backdrop-blur-0 sm:p-9">
+
           {/* Logo */}
           <div className="mb-8 flex flex-col items-center">
             <motion.div
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-accent)]/30 bg-transparent text-[var(--color-accent)]"
+              className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-accent)]/30 bg-white/10 text-[var(--color-accent)] dark:bg-white/[0.03]"
             >
               <FiUserPlus size={29} />
             </motion.div>
 
-            <span className="mb-4 rounded-full border border-[var(--color-accent)]/30 bg-transparent px-4 py-2 text-xs font-bold text-[var(--color-accent)]">
+            <span className="mb-4 rounded-full border border-[var(--color-accent)]/30 bg-white/10 px-4 py-2 text-xs font-bold text-[var(--color-accent)] dark:bg-white/[0.03]">
               شروع ساده و سریع
             </span>
 
@@ -143,7 +143,7 @@ function RegisterPage() {
           </div>
 
           {/* Benefits */}
-          <div className="mb-8 space-y-4 rounded-2xl border border-[var(--border-color)] bg-transparent p-5">
+          <div className="mb-8 space-y-4 rounded-2xl border border-[var(--border-color)] bg-white/10 p-5 transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.03]">
             {[
               "شروع سریع بدون ثبت‌نام",
               "مدیریت آسان وظایف روزانه",
@@ -175,7 +175,7 @@ function RegisterPage() {
             />
           </button>
 
-          <div className="mt-7 border-t border-[var(--border-color)] pt-6 text-center">
+          <div className="mt-7 border-t border-[var(--border-color)]/40 pt-6 text-center">
             <p className="text-sm text-[var(--text-secondary)]">
               همین حالا برنامه‌هات رو مدیریت کن
               <span className="mr-1 text-[var(--color-accent)]">♥</span>
