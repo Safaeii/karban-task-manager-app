@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -12,9 +11,9 @@ import {
   FiTarget,
   FiTrendingUp,
   FiZap,
-  FiUsers,
   FiBookOpen,
-  FiPhone,
+  FiImage,
+  FiCalendar,
 } from "react-icons/fi";
 
 type HeaderProps = {
@@ -22,12 +21,11 @@ type HeaderProps = {
 };
 
 const featureItems = [
-  { title: "مدیریت وظایف", icon: FiTarget, soon: false },
-  { title: "مدیریت زمان", icon: FiClock, soon: false },
-  { title: "پیگیری اهداف", icon: FiTrendingUp, soon: false },
-  { title: "گزارش عملکرد", icon: FiBookOpen, soon: false },
-  { title: "بهره‌وری شخصی", icon: FiZap, soon: false },
-  { title: "مدیریت تیمی", icon: FiUsers, soon: true },
+  { title: "مدیریت وظایف", icon: FiTarget },
+  { title: "مدیریت زمان", icon: FiClock },
+  { title: "پیگیری اهداف", icon: FiTrendingUp },
+  { title: "گزارش عملکرد", icon: FiBookOpen },
+  { title: "بهره‌وری شخصی", icon: FiZap },
 ];
 
 function Header({ onMenuClick }: HeaderProps) {
@@ -51,6 +49,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
+  const [isDailyImageOpen, setIsDailyImageOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const username = "کاربر";
@@ -97,9 +96,13 @@ function Header({ onMenuClick }: HeaderProps) {
             صفحه اصلی
           </Link>
 
+          {/* امکانات */}
           <div className="relative">
             <button
-              onClick={() => setIsFeaturesOpen((prev) => !prev)}
+              onClick={() => {
+                setIsFeaturesOpen((prev) => !prev);
+                setIsDailyImageOpen(false);
+              }}
               className="flex items-center gap-1 whitespace-nowrap text-sm text-[var(--text-primary)] transition hover:text-[var(--color-accent)]"
             >
               امکانات
@@ -118,27 +121,15 @@ function Header({ onMenuClick }: HeaderProps) {
                   return (
                     <div
                       key={item.title}
-                      className={`flex items-center justify-between rounded-xl px-3 py-3 ${
-                        item.soon
-                          ? "cursor-not-allowed opacity-50"
-                          : "transition hover:bg-[var(--surface-secondary)]"
-                      }`}
+                      className="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-[var(--surface-secondary)]"
                     >
-                      <div className="flex items-center gap-3">
-                        <Icon
-                          className="text-[var(--color-accent)]"
-                          size={17}
-                        />
-                        <span className="text-sm font-medium">
-                          {item.title}
-                        </span>
-                      </div>
-
-                      {item.soon && (
-                        <span className="text-[10px] text-[var(--text-secondary)]">
-                          به‌زودی
-                        </span>
-                      )}
+                      <Icon
+                        className="text-[var(--color-accent)]"
+                        size={17}
+                      />
+                      <span className="text-sm font-medium">
+                        {item.title}
+                      </span>
                     </div>
                   );
                 })}
@@ -146,39 +137,52 @@ function Header({ onMenuClick }: HeaderProps) {
             )}
           </div>
 
-          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[var(--text-secondary)]">
-            <FiBookOpen size={15} />
-            <span>راهنمای استفاده</span>
-            <span className="text-[10px] text-[var(--color-accent)]">
-              به‌زودی
-            </span>
-          </div>
+          {/* تصویر روز */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                setIsDailyImageOpen((prev) => !prev);
+                setIsFeaturesOpen(false);
+              }}
+              className="flex items-center gap-1 whitespace-nowrap text-sm text-[var(--text-primary)] transition hover:text-[var(--color-accent)]"
+            >
+              <FiImage size={16} />
+              تصویر روز
+              <FiChevronDown
+                className={`transition-transform ${
+                  isDailyImageOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
 
-          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[var(--text-secondary)]">
-            <FiBookOpen size={15} />
-            <span>وبلاگ و مقالات</span>
-            <span className="text-[10px] text-[var(--color-accent)]">
-              به‌زودی
-            </span>
+            {isDailyImageOpen && (
+              <div className={`${dropdownClass} right-0 top-10 w-60`}>
+                <Link
+                  to="/daily-image"
+                  onClick={() => setIsDailyImageOpen(false)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-[var(--surface-secondary)]"
+                >
+                  <FiCalendar
+                    size={18}
+                    className="text-[var(--color-accent)]"
+                  />
+                  <span className="text-sm font-medium">
+                    مشاهده تصویر امروز
+                  </span>
+                </Link>
+              </div>
+            )}
           </div>
 
           <Link to="/about" className={navLinkClass}>
             درباره ما
           </Link>
-
-          <div className="flex items-center gap-1 whitespace-nowrap text-sm text-[var(--text-secondary)]">
-            <FiPhone size={15} />
-            <span>تماس با ما</span>
-            <span className="text-[10px] text-[var(--color-accent)]">
-              به‌زودی
-            </span>
-          </div>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
           <button
             disabled
-            title="جست‌وجو به‌زودی"
+            title="جست‌وجو"
             className="hidden rounded-xl p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface)] sm:block"
           >
             <FiSearch size={19} />
@@ -186,7 +190,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
           <button
             disabled
-            title="اعلان‌ها به‌زودی"
+            title="اعلان‌ها"
             className="hidden rounded-xl p-2 text-[var(--text-secondary)] transition hover:bg-[var(--surface)] sm:block"
           >
             <FiBell size={19} />
@@ -213,7 +217,7 @@ function Header({ onMenuClick }: HeaderProps) {
                 <Link
                   to="/settings"
                   onClick={() => setIsProfileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-[var(--text-primary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
+                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
                 >
                   تنظیمات حساب
                 </Link>
@@ -221,7 +225,7 @@ function Header({ onMenuClick }: HeaderProps) {
                 <Link
                   to="/dashboard"
                   onClick={() => setIsProfileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-[var(--text-primary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
+                  className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-[var(--surface-secondary)] hover:text-[var(--color-accent)]"
                 >
                   ورود به پنل
                 </Link>
@@ -270,31 +274,50 @@ function Header({ onMenuClick }: HeaderProps) {
                   return (
                     <div
                       key={item.title}
-                      className="flex items-center justify-between rounded-lg px-3 py-3 text-sm text-[var(--text-primary)]"
+                      className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm text-[var(--text-primary)]"
                     >
-                      <span className="flex items-center gap-2">
-                        <Icon size={16} />
-                        {item.title}
-                      </span>
-
-                      {item.soon && (
-                        <span className="text-[10px] text-[var(--color-accent)]">
-                          به‌زودی
-                        </span>
-                      )}
+                      <Icon size={16} />
+                      {item.title}
                     </div>
                   );
                 })}
               </div>
             )}
 
-            <div className="rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)]">
-              راهنمای استفاده — به‌زودی
-            </div>
+            <button
+              onClick={() => setIsDailyImageOpen((prev) => !prev)}
+              className={`${mobileLinkClass} flex items-center justify-between`}
+            >
+              <span className="flex items-center gap-2">
+                <FiImage size={17} />
+                تصویر روز
+              </span>
 
-            <div className="rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)]">
-              وبلاگ و مقالات — به‌زودی
-            </div>
+              <FiChevronDown
+                className={`transition-transform ${
+                  isDailyImageOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {isDailyImageOpen && (
+              <div className="mr-4 border-r border-[var(--color-accent)] pr-3">
+                <Link
+                  to="/daily-image"
+                  onClick={() => {
+                    setIsDailyImageOpen(false);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm text-[var(--text-primary)] transition hover:bg-[var(--surface)]"
+                >
+                  <FiCalendar
+                    size={16}
+                    className="text-[var(--color-accent)]"
+                  />
+                  مشاهده تصویر امروز
+                </Link>
+              </div>
+            )}
 
             <Link
               to="/about"
@@ -303,10 +326,6 @@ function Header({ onMenuClick }: HeaderProps) {
             >
               درباره ما
             </Link>
-
-            <div className="rounded-xl px-4 py-3 text-sm text-[var(--text-secondary)]">
-              تماس با ما — به‌زودی
-            </div>
           </nav>
         </div>
       )}

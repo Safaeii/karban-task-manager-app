@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
@@ -13,6 +12,7 @@ import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
 
 import LandingPage from "../../features/landing/pages/LandingPage";
 import AboutPage from "../../features/about/pages/AboutPage";
+import DailyImagePage from "../../features/daily-image/pages/DailyImagePage";
 
 import TasksPage from "../../features/tasks/pages/TasksPage";
 import CalendarPage from "../../features/calendar/pages/CalendarPage";
@@ -58,6 +58,16 @@ const router = createBrowserRouter(
         <>
           <Header />
           <AboutPage />
+          <Footer />
+        </>
+      ),
+    },
+    {
+      path: "/daily-image",
+      element: (
+        <>
+          <Header />
+          <DailyImagePage />
           <Footer />
         </>
       ),
