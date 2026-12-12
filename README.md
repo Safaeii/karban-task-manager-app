@@ -1,9 +1,9 @@
 
 # Karban – Task Management App
 
-A modern and responsive task management application built with React, TypeScript, and Vite.
+A modern, responsive, and feature-rich task management application built with React, TypeScript, and Vite.
 
-Karban helps users organize their daily tasks, manage categories and tags, track progress, and stay focused on their goals through a clean and user-friendly interface.
+Karban helps users organize their daily activities, manage tasks, track goals, schedule reminders, explore daily images, and monitor their productivity through a clean and user-friendly interface.
 
 ## 🚀 Live Demo
 
@@ -11,42 +11,68 @@ Karban helps users organize their daily tasks, manage categories and tags, track
 
 ## 📸 Screenshots
 
-### Dashboard
-![Dashboard](public/images/dashboard.png)
+### صفحه اصلی
+![صفحه اصلی](public/images/landing.png)
 
-### Tasks
-![Tasks](public/images/tasks.png)
+### داشبورد
+![داشبورد](public/images/dashboard.png)
 
-### Statistics
-![Statistics](public/images/statistics.png)
+### مدیریت وظایف
+![مدیریت وظایف](public/images/tasks.png)
 
+### تقویم
+![تقویم](public/images/calendar.png)
+
+### اهداف
+![اهداف](public/images/goals.png)
+
+### تصویر روز
+![تصویر روز](public/images/daily-image.png)
 ## ✨ Features
 
+### Task Management
 - Create, edit, and delete tasks
-- Organize tasks by categories
-- Manage tags for better organization
+- Organize tasks by categories and tags
 - Set task priorities
 - Track task status and progress
-- Dashboard with task statistics
 - Drag and drop task management
-- Edit profile information
-- Responsive design for desktop, tablet, and mobile
+
+### Productivity Tools
+- Dashboard with task statistics
+- Calendar for managing scheduled activities
+- Goal management and progress tracking
+- Reminders for important activities
+- Daily image gallery with automatic slider
+- Image categories and favorites
+- Image rating and comments
+
+### User Experience
+- Modern and responsive interface
+- Dark and light themes
 - Persian language and RTL layout
-- Local data storage using browser localStorage
-- No registration or login required
+- Smooth animations and transitions
+- Profile settings
+- Responsive design for desktop, tablet, and mobile
+
+### Data Storage
+- Browser localStorage for local data persistence
+- No external database required for local data
+- User data remains in the current browser
 
 ## 🛠️ Tech Stack
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- Framer Motion
-- dnd-kit
-- Recharts
-- React Icons
-- localStorage
+| Technology | Purpose |
+|---|---|
+| React | UI development |
+| TypeScript | Type safety |
+| Vite | Development and build |
+| Tailwind CSS | Styling |
+| React Router | Routing |
+| Framer Motion | Animations |
+| dnd-kit | Drag and drop |
+| Recharts | Data visualization |
+| React Icons | Icons |
+| localStorage | Local data persistence |
 
 ## 📁 Project Structure
 
@@ -63,6 +89,10 @@ src/
 │   ├── tasks/
 │   ├── categories/
 │   ├── tags/
+│   ├── calendar/
+│   ├── goals/
+│   ├── reminders/
+│   ├── daily-image/
 │   ├── settings/
 │   ├── about/
 │   └── landing/
@@ -92,7 +122,7 @@ cd karban-task-manager-app
 npm install
 ```
 
-### 4. Run the development server
+### 4. Start the development server
 
 ```bash
 npm run dev
@@ -108,7 +138,7 @@ npm run build
 
 ## 🌐 Deployment
 
-This project is deployed using GitHub Pages.
+Karban is deployed using GitHub Pages.
 
 To deploy the latest version:
 
@@ -118,12 +148,12 @@ npm run deploy
 
 ## 💾 Data Storage
 
-Karban uses browser localStorage to save tasks, categories, tags, and profile information.
+Karban uses browser localStorage to persist supported application data.
 
-- No backend or database is required.
-- Data is stored locally in the current browser.
-- Data does not sync across different devices or browsers.
-- Clearing browser site data may permanently remove saved information.
+- No external database is required for local data.
+- Data is stored in the current browser.
+- Data does not automatically sync across devices or browsers.
+- Clearing browser site data may permanently remove locally stored information.
 
 ## 👩‍💻 Author
 

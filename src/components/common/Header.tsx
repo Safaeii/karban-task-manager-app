@@ -78,10 +78,13 @@ function Header({ onMenuClick }: HeaderProps) {
           )}
 
           <Link to="/dashboard" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)] text-xl font-black text-[#102D3B]">
-              ک
-            </div>
-
+       <div className="flex h-20 w-30 items-center justify-center">
+  <img
+    src={`${import.meta.env.BASE_URL}images/karban-logo.png`}
+    alt="Karban Logo"
+    className="h-full w-full rounded-xl object-contain"
+  />
+</div>
             <div>
               <h1 className="text-xl font-black tracking-tight">کاربان</h1>
               <p className="hidden text-[10px] text-[var(--text-secondary)] sm:block">
