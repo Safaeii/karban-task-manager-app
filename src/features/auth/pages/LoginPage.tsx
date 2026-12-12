@@ -1,4 +1,3 @@
-
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -117,10 +116,10 @@ function LoginPage() {
   return (
     <main
       dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#102D3B] px-4 py-12"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)] px-4 py-12 text-[var(--text-primary)] transition-colors duration-300"
     >
       {/* Background */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#102D3B] via-[#123544] to-[#0C2633]" />
+      <div className="absolute inset-0 z-0 bg-transparent" />
 
       {/* Particles */}
       <div className="pointer-events-auto absolute inset-0 z-[1]">
@@ -138,27 +137,27 @@ function LoginPage() {
         transition={{ duration: 0.7 }}
         className="relative z-10 w-full max-w-[440px]"
       >
-        <div className="rounded-[30px] border border-white/10 bg-[#183B4B]/75 p-7 shadow-[0_25px_80px_rgba(0,0,0,0.2)] backdrop-blur-[3px] sm:p-10">
+        <div className="rounded-[30px] border border-[var(--border-color)] bg-transparent p-7 shadow-[0_25px_80px_rgba(0,0,0,0.12)] backdrop-blur-0 sm:p-10">
           {/* Logo */}
           <div className="mb-9 flex flex-col items-center">
             <motion.div
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-[#49D6C8]/20 bg-[#49D6C8]/10 text-[#49D6C8]"
+              className="mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-[var(--color-accent)]/30 bg-transparent text-[var(--color-accent)]"
             >
               <FiLogIn size={32} />
             </motion.div>
 
-            <span className="mb-4 rounded-full border border-[#49D6C8]/20 bg-[#49D6C8]/10 px-4 py-2 text-xs font-bold text-[#70E8DC]">
+            <span className="mb-4 rounded-full border border-[var(--color-accent)]/30 bg-transparent px-4 py-2 text-xs font-bold text-[var(--color-accent)]">
               به فضای کاری خودت خوش اومدی
             </span>
 
-            <h1 className="text-2xl font-black text-white sm:text-3xl">
+            <h1 className="text-2xl font-black text-[var(--text-primary)] sm:text-3xl">
               ورود به کاربان
             </h1>
 
-            <p className="mt-4 text-center text-sm leading-8 text-[#A9C0CA]">
+            <p className="mt-4 text-center text-sm leading-8 text-[var(--text-secondary)]">
               برای مدیریت وظایف و پیگیری اهدافت،
               <br className="hidden sm:block" />
               وارد فضای کاری خودت شو.
@@ -166,7 +165,7 @@ function LoginPage() {
           </div>
 
           {/* Benefits */}
-          <div className="mb-8 space-y-4 rounded-2xl border border-white/[0.07] bg-[#102D3B]/60 p-5">
+          <div className="mb-8 space-y-4 rounded-2xl border border-[var(--border-color)] bg-transparent p-5">
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon;
 
@@ -179,16 +178,16 @@ function LoginPage() {
                     duration: 0.4,
                     delay: 0.3 + index * 0.1,
                   }}
-                  className="flex items-center gap-3 text-sm text-[#D2E2E8]"
+                  className="flex items-center gap-3 text-sm text-[var(--text-primary)]"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#49D6C8]/10 text-[#49D6C8]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-accent)]/20 bg-transparent text-[var(--color-accent)]">
                     <Icon size={18} />
                   </div>
 
                   {benefit.text}
 
                   <FiCheckCircle
-                    className="mr-auto shrink-0 text-[#49D6C8]"
+                    className="mr-auto shrink-0 text-[var(--color-accent)]"
                     size={17}
                   />
                 </motion.div>
@@ -200,7 +199,7 @@ function LoginPage() {
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#49D6C8] py-4 font-bold text-[#102D3B] transition-all duration-300 hover:-translate-y-1 hover:bg-[#70E8DC] active:translate-y-0"
+            className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[var(--color-accent)] py-4 font-bold text-[#102D3B] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 active:translate-y-0"
           >
             ورود به داشبورد
 
@@ -210,15 +209,15 @@ function LoginPage() {
             />
           </button>
 
-          <p className="mt-6 text-center text-xs text-[#829EAA]">
+          <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
             بدون نیاز به وارد کردن ایمیل یا رمز عبور
           </p>
         </div>
 
         {/* Footer */}
-        <p className="mt-7 text-center text-sm font-medium text-[#91AEBB]">
+        <p className="mt-7 text-center text-sm font-medium text-[var(--text-secondary)]">
           کاربان؛ همراه تو در مسیر رسیدن به اهدافت
-          <span className="mr-1 text-[#49D6C8]">♥</span>
+          <span className="mr-1 text-[var(--color-accent)]">♥</span>
         </p>
       </motion.div>
     </main>

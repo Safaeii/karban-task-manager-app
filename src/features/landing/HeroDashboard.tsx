@@ -1,4 +1,3 @@
-
 import {
   FiBell,
   FiCheckCircle,
@@ -18,17 +17,14 @@ const dashboardImages = [
   {
     image: `${import.meta.env.BASE_URL}images/dashboard.png`,
     title: "آمار و گزارش‌ها",
-
   },
   {
     image: `${import.meta.env.BASE_URL}images/tasks.png`,
-        title: "داشبورد کاربان",
-
+    title: "داشبورد کاربان",
   },
   {
     image: `${import.meta.env.BASE_URL}images/statistics.png`,
     title: "مدیریت وظایف",
-
   },
 ];
 
@@ -39,23 +35,24 @@ function HeroDashboard() {
         initial={{ opacity: 0, y: 25, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#173B4B]/10 p-3 shadow-xl backdrop-blur-[3px] sm:p-6 lg:p-8"
+        className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[var(--surface)]/5 p-3 shadow-xl backdrop-blur-[2px] sm:p-6 lg:p-8"
       >
         {/* Dashboard Header */}
         <div className="relative mb-5 flex items-center justify-between sm:mb-6">
           <div>
             <div className="mb-1.5 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#70E8DC] shadow-[0_0_10px_#70E8DC]" />
-              <span className="text-xs font-medium text-[#70E8DC]">
+              <span className="h-2 w-2 rounded-full bg-[var(--color-accent)] shadow-[0_0_10px_var(--color-accent)]" />
+
+              <span className="text-xs font-medium text-[var(--color-accent)]">
                 فضای کاری شما
               </span>
             </div>
 
-            <h2 className="text-lg font-black text-white sm:text-2xl">
+            <h2 className="text-lg font-black text-[var(--text-primary)] sm:text-2xl">
               نمای کلی کارها
             </h2>
 
-            <p className="mt-1 text-xs text-[#C0D2D9] sm:text-sm">
+            <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               امروز چه برنامه‌ای داری؟
             </p>
           </div>
@@ -63,10 +60,11 @@ function HeroDashboard() {
           <button
             type="button"
             aria-label="اعلان‌ها"
-            className="relative rounded-xl border border-white/15 bg-white/[0.03] p-2.5 text-white/80 backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#49D6C8]/50 hover:text-[#70E8DC] sm:p-3"
+            className="relative rounded-xl border border-white/10 bg-[var(--surface)]/10 p-2.5 text-[var(--text-secondary)] backdrop-blur-[2px] transition hover:-translate-y-1 hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] sm:p-3"
           >
             <FiBell size={20} />
-            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#70E8DC] ring-2 ring-[#173B4B]" />
+
+            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--color-accent)] ring-2 ring-[var(--app-bg)]" />
           </button>
         </div>
 
@@ -78,7 +76,7 @@ function HeroDashboard() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + index * 0.15 }}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-2 backdrop-blur-[2px] transition duration-300 hover:-translate-y-1 hover:border-[#49D6C8]/40 hover:bg-white/[0.05] sm:p-2.5"
+              className="overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface)]/5 p-2 backdrop-blur-[2px] transition duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)]/40 hover:bg-[var(--surface)]/10 sm:p-2.5"
             >
               <img
                 src={item.image}
@@ -86,7 +84,7 @@ function HeroDashboard() {
                 className="aspect-[4/3] w-full rounded-xl object-cover object-top"
               />
 
-              <p className="mt-2 text-center text-xs font-bold text-white sm:mt-2.5 sm:text-sm">
+              <p className="mt-2 text-center text-xs font-bold text-[var(--text-primary)] sm:mt-2.5 sm:text-sm">
                 {item.title}
               </p>
             </motion.div>
@@ -94,15 +92,15 @@ function HeroDashboard() {
         </div>
 
         {/* Bottom Dashboard Content */}
-        <div className="relative mt-4 grid grid-cols-1 gap-3 md:grid-cols-5 sm:gap-4">
+        <div className="relative mt-4 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-5">
           {/* Task List */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-3 backdrop-blur-[2px] md:col-span-3 sm:p-4">
+          <div className="rounded-2xl border border-white/10 bg-[var(--surface)]/5 p-3 backdrop-blur-[2px] md:col-span-3 sm:p-4">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white sm:text-base">
+              <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
                 برنامه امروز
               </h3>
 
-              <span className="rounded-lg border border-[#49D6C8]/20 bg-white/[0.03] px-3 py-1 text-xs font-medium text-[#70E8DC]">
+              <span className="rounded-lg border border-white/10 bg-[var(--surface)]/10 px-3 py-1 text-xs font-medium text-[var(--color-accent)]">
                 ۳ وظیفه
               </span>
             </div>
@@ -120,8 +118,8 @@ function HeroDashboard() {
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                         task.done
-                          ? "bg-[#49A6A0]/10 text-[#70E8DC]"
-                          : "bg-white/[0.04] text-[#B8CCD5]"
+                          ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
+                          : "bg-[var(--surface)]/10 text-[var(--text-secondary)]"
                       }`}
                     >
                       {task.done ? (
@@ -134,15 +132,15 @@ function HeroDashboard() {
                     <span
                       className={`truncate text-xs sm:text-sm ${
                         task.done
-                          ? "text-[#91AEBB] line-through"
-                          : "font-medium text-white"
+                          ? "text-[var(--text-secondary)] line-through"
+                          : "font-medium text-[var(--text-primary)]"
                       }`}
                     >
                       {task.title}
                     </span>
                   </div>
 
-                  <span className="shrink-0 text-[11px] text-[#91AEBB]">
+                  <span className="shrink-0 text-[11px] text-[var(--text-secondary)]">
                     {task.time}
                   </span>
                 </motion.div>
@@ -151,29 +149,29 @@ function HeroDashboard() {
           </div>
 
           {/* Progress Card */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-3 backdrop-blur-[2px] md:col-span-2 sm:p-4">
+          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[var(--surface)]/5 p-3 backdrop-blur-[2px] md:col-span-2 sm:p-4">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <span className="rounded-xl border border-white/10 bg-white/[0.03] p-2 text-[#70E8DC]">
+                <span className="rounded-xl border border-white/10 bg-[var(--surface)]/10 p-2 text-[var(--color-accent)]">
                   <FiCalendar size={20} />
                 </span>
 
-                <span className="text-xs font-medium text-[#B8CCD5]">
+                <span className="text-xs font-medium text-[var(--text-secondary)]">
                   پیشرفت روزانه
                 </span>
               </div>
 
-              <h3 className="text-3xl font-black text-white">
+              <h3 className="text-3xl font-black text-[var(--text-primary)]">
                 ۶۷٪
               </h3>
 
-              <p className="mt-1 text-xs leading-6 text-[#B8CCD5]">
+              <p className="mt-1 text-xs leading-6 text-[var(--text-secondary)]">
                 عالی پیش می‌ری! به همین مسیر ادامه بده.
               </p>
             </div>
 
             <div className="mt-4">
-              <div className="mb-2 flex justify-between text-xs text-[#B8CCD5]">
+              <div className="mb-2 flex justify-between text-xs text-[var(--text-secondary)]">
                 <span>میزان پیشرفت</span>
                 <span>۸ از ۱۲</span>
               </div>
@@ -183,7 +181,7 @@ function HeroDashboard() {
                   initial={{ width: 0 }}
                   animate={{ width: "67%" }}
                   transition={{ duration: 1.4, delay: 0.5 }}
-                  className="h-full rounded-full bg-gradient-to-l from-[#49A6A0] to-[#8AFFF0]"
+                  className="h-full rounded-full bg-gradient-to-l from-[var(--color-accent)] to-[#8AFFF0]"
                 />
               </div>
             </div>

@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo } from "react";
 import HeroDashboard from "../../landing/HeroDashboard";
 import Features from "../components/Features";
@@ -141,9 +140,9 @@ function LandingPage() {
   return (
     <main
       dir="rtl"
-      className="relative isolate min-h-screen overflow-hidden bg-[#102D3B]"
+      className="relative isolate min-h-screen overflow-hidden bg-[var(--app-bg)] text-[var(--text-primary)] transition-colors duration-300"
     >
-      {/* Particles Background - کل صفحه */}
+      {/* Particles Background */}
       <div
         id="landing-particles"
         className="pointer-events-auto absolute inset-0 z-0"
@@ -158,25 +157,25 @@ function LandingPage() {
           className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
         >
           {/* Hero Content */}
-          <div className="mx-auto w-full max-w-5xl rounded-2xl border border-white/10 bg-[#173B4B]/15 px-4 py-8 text-center shadow-xl backdrop-blur-[3px] sm:px-8 sm:py-10 lg:px-12">
+          <div className="mx-auto w-full max-w-5xl rounded-2xl border border-white/10 bg-transparent px-4 py-8 text-center shadow-xl backdrop-blur-0 sm:px-8 sm:py-10 lg:px-12">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#49A6A0]/40 bg-[#203B50]/50 px-5 py-2.5 text-sm font-semibold text-[#8ADBD3] shadow-sm backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#49A6A0]" />
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-[var(--color-accent)] shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
                 مدیریت هوشمند کارها
               </span>
 
-              <h1 className="mx-auto max-w-3xl text-3xl font-black leading-[1.5] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+              <h1 className="mx-auto max-w-3xl text-3xl font-black leading-[1.5] tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
                 کارهات رو مدیریت کن،
-                <span className="block text-[#49A6A0]">
+                <span className="block text-[var(--color-accent)]">
                   به اهدافت نزدیک‌تر شو
                 </span>
               </h1>
 
-              <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#C0D2D9] sm:mt-6 sm:text-base md:text-lg">
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[var(--text-secondary)] sm:mt-6 sm:text-base md:text-lg">
                 با کاربان وظایفت رو مدیریت کن، برای اهدافت برنامه‌ریزی کن
                 و هر روز یک قدم به موفقیت نزدیک‌تر شو.
               </p>
@@ -185,33 +184,33 @@ function LandingPage() {
               <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row">
                 <Link
                   to="/register"
-                  className="rounded-xl bg-[#49A6A0] px-8 py-3.5 font-bold text-white shadow-lg shadow-[#49A6A0]/20 transition duration-300 hover:-translate-y-1 hover:bg-[#3D918C] hover:shadow-xl"
+                  className="rounded-xl bg-[var(--color-accent)] px-8 py-3.5 font-bold text-[#102D3B] shadow-lg shadow-[var(--color-accent)]/20 transition duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-xl"
                 >
                   شروع رایگان
                 </Link>
 
                 <Link
                   to="/login"
-                  className="rounded-xl border border-[#49A6A0]/40 bg-[#203B50]/50 px-8 py-3.5 font-bold text-white shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#49A6A0] hover:bg-[#315D70]"
+                  className="rounded-xl border border-[var(--color-accent)]/40 bg-transparent px-8 py-3.5 font-bold text-[var(--text-primary)] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/5"
                 >
                   ورود به حساب
                 </Link>
               </div>
 
               {/* Benefits */}
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-xs text-[#C0D2D9] sm:mt-8 sm:gap-x-9 sm:text-sm">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-xs text-[var(--text-secondary)] sm:mt-8 sm:gap-x-9 sm:text-sm">
                 <span className="flex items-center gap-2">
-                  <FiCheckCircle className="text-base text-[#49A6A0]" />
+                  <FiCheckCircle className="text-base text-[var(--color-accent)]" />
                   مدیریت آسان وظایف
                 </span>
 
                 <span className="flex items-center gap-2">
-                  <FiTarget className="text-base text-[#49A6A0]" />
+                  <FiTarget className="text-base text-[var(--color-accent)]" />
                   تمرکز روی اهداف
                 </span>
 
                 <span className="flex items-center gap-2">
-                  <FiTrendingUp className="text-base text-[#49A6A0]" />
+                  <FiTrendingUp className="text-base text-[var(--color-accent)]" />
                   پیگیری پیشرفت
                 </span>
               </div>
@@ -231,12 +230,12 @@ function LandingPage() {
         </section>
 
         {/* Features Section */}
-<section
-  id="features"
-  className="relative mx-auto mt-10 mb-10 w-full max-w-5xl rounded-3xl border border-white/10 bg-[#173B4B]/15 px-4 py-14 shadow-xl backdrop-blur-[3px] sm:mt-12 sm:px-8 sm:py-20 lg:px-10"
->
-  <Features />
-</section>
+        <section
+          id="features"
+          className="relative mx-auto mt-10 mb-10 w-full max-w-5xl rounded-3xl border border-white/10 bg-transparent px-4 py-14 shadow-none backdrop-blur-0 sm:mt-12 sm:px-8 sm:py-20 lg:px-10"
+        >
+          <Features />
+        </section>
       </div>
     </main>
   );
