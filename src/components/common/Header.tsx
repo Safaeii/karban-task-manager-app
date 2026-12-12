@@ -64,7 +64,7 @@ function Header({ onMenuClick }: HeaderProps) {
     "rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] transition hover:bg-[var(--surface-secondary)]";
 
   return (
-    <header className="relative z-50 border-b border-[var(--border-color)] bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-sm transition-colors duration-300">
+    <header className="   sticky top-0 z-50 w-full لهrelative z-50 border-b border-[var(--border-color)] bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-sm transition-colors duration-300">
       <div className="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex shrink-0 items-center gap-3">
           {isDashboard && (
